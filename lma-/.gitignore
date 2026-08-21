@@ -1,0 +1,63 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyTorch checkpoints and large binaries
+*.pt
+*.pth
+*.bin
+*.ckpt
+checkpoints/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.env
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# Logs
+logs/
+*.log
+
+# Large data and zip files
+*.zip
+*.tar.gz
+*.tar
+*.parquet
+*.arrow
+
+# Ignore actual data files if committed directly
+hindi/raw/*.txt
+hindi/cleaned/*.txt
+assamese/raw/*.txt
+assamese/cleaned/*.txt
+
+# OS artifacts
+.DS_Store
+Thumbs.db

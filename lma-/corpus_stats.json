@@ -1,0 +1,137 @@
+{
+  "hindi": {
+    "entries": [
+      {
+        "source": "archive_org_bulk_hindi",
+        "kind": "manual",
+        "file": "../hindi/raw/archive_org_bulk_hindi.txt",
+        "tokens_whitespace": 128290148,
+        "logged_at": "2026-08-20T08:55:03.877334+00:00"
+      },
+      {
+        "source": "fineweb2_hindi",
+        "kind": "downloaded",
+        "file": "../hindi/raw/fineweb2_hindi.txt",
+        "tokens_whitespace": 126395970,
+        "logged_at": "2026-08-20T08:55:04.556912+00:00"
+      },
+      {
+        "source": "hi_news_bulk",
+        "kind": "manual",
+        "file": "../hindi/raw/hi_news_bulk.txt",
+        "tokens_whitespace": 564931,
+        "logged_at": "2026-08-20T08:55:04.620650+00:00"
+      },
+      {
+        "source": "hplt2_hindi",
+        "kind": "downloaded",
+        "file": "../hindi/raw/hplt2_hindi.txt",
+        "tokens_whitespace": 130064221,
+        "logged_at": "2026-08-20T08:55:05.210003+00:00"
+      },
+      {
+        "source": "indiccorp_v2_hi",
+        "kind": "downloaded",
+        "file": "../hindi/raw/indiccorp_v2_hi.txt",
+        "tokens_whitespace": 4855974,
+        "logged_at": "2026-08-20T08:55:05.871356+00:00"
+      },
+      {
+        "source": "sangraha_verified_hindi",
+        "kind": "downloaded",
+        "file": "../hindi/raw/sangraha_verified_hindi.txt",
+        "tokens_whitespace": 163839361,
+        "logged_at": "2026-08-20T08:55:06.590207+00:00"
+      }
+    ],
+    "totals": {
+      "manual": 128855079,
+      "downloaded": 425155526
+    }
+  },
+  "assamese": {
+    "entries": [
+      {
+        "source": "archive_org_bulk_assamese",
+        "kind": "manual",
+        "file": "../assamese/raw/archive_org_bulk_assamese.txt",
+        "tokens_whitespace": 61530399,
+        "logged_at": "2026-08-20T09:10:27.121269+00:00"
+      },
+      {
+        "source": "archive_org_massive_assamese",
+        "kind": "manual",
+        "file": "../assamese/raw/archive_org_massive_assamese.txt",
+        "tokens_whitespace": 43782041,
+        "logged_at": "2026-08-20T09:10:27.262773+00:00"
+      },
+      {
+        "source": "as_news_bulk",
+        "kind": "manual",
+        "file": "../assamese/raw/as_news_bulk.txt",
+        "tokens_whitespace": 80908,
+        "logged_at": "2026-08-20T09:10:27.270636+00:00"
+      },
+      {
+        "source": "as_wikipedia",
+        "kind": "manual",
+        "file": "../assamese/raw/as_wikipedia.txt",
+        "tokens_whitespace": 535928,
+        "logged_at": "2026-08-20T09:10:27.344920+00:00"
+      },
+      {
+        "source": "as_wikisource",
+        "kind": "manual",
+        "file": "../assamese/raw/as_wikisource.txt",
+        "tokens_whitespace": 248941,
+        "logged_at": "2026-08-20T09:10:27.375404+00:00"
+      },
+      {
+        "source": "assamese_deep_news",
+        "kind": "manual",
+        "file": "../assamese/raw/assamese_deep_news.txt",
+        "tokens_whitespace": 2307256,
+        "logged_at": "2026-08-20T09:10:27.706528+00:00"
+      },
+      {
+        "source": "fineweb2_assamese",
+        "kind": "downloaded",
+        "file": "../assamese/raw/fineweb2_assamese.txt",
+        "tokens_whitespace": 87387343,
+        "logged_at": "2026-08-20T09:10:28.241146+00:00"
+      },
+      {
+        "source": "hplt2_assamese",
+        "kind": "downloaded",
+        "file": "../assamese/raw/hplt2_assamese.txt",
+        "tokens_whitespace": 75447054,
+        "logged_at": "2026-08-20T09:10:28.646409+00:00"
+      },
+      {
+        "source": "indiccorp_v2_as",
+        "kind": "downloaded",
+        "file": "../assamese/raw/indiccorp_v2_as.txt",
+        "tokens_whitespace": 2432644,
+        "logged_at": "2026-08-20T09:10:29.002526+00:00"
+      },
+      {
+        "source": "indiccorp_v2_assamese",
+        "kind": "downloaded",
+        "file": "../assamese/raw/indiccorp_v2_assamese.txt",
+        "tokens_whitespace": 72454668,
+        "logged_at": "2026-08-20T09:10:29.383404+00:00"
+      },
+      {
+        "source": "sangraha_verified_assamese",
+        "kind": "downloaded",
+        "file": "../assamese/raw/sangraha_verified_assamese.txt",
+        "tokens_whitespace": 148840697,
+        "logged_at": "2026-08-20T09:10:30.023839+00:00"
+      }
+    ],
+    "totals": {
+      "manual": 108485473,
+      "downloaded": 386562406
+    }
+  }
+}
