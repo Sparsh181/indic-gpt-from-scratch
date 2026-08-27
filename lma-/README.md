@@ -1,121 +1,177 @@
 # Monolingual Transformer LMs: Hindi (Model H) & Assamese (Model L)
 
-Individual project for **Language Models and Agents (Monsoon 2026)**.
+Individual project for **Language Models and Agents (Monsoon 2026)**.  
+Current Branch: `phase-2`
 
 ---
 
-## 1. Languages
-- **Model H (Higher-Resource):** Hindi — Devanagari script, Indo-Aryan family.
-- **Model L (Lower-Resource):** Assamese — Bengali-Assamese script, Eastern Indo-Aryan family (chosen from the allowed low-resource list).
+## Project Overview
+
+This repository contains the complete, student-implemented pipeline for building, training, and analyzing two independent monolingual decoder-only Transformer language models from scratch in pure PyTorch:
+- **Model H (Higher-Resource):** Hindi — Devanagari script (`U+0900..U+097F`), Indo-Aryan family.
+- **Model L (Lower-Resource):** Assamese — Bengali-Assamese script (`U+0980..U+09FF`), Eastern Indo-Aryan family.
+
+Both models adhere strictly to all course constraints: zero code/weight/data sharing, student-implemented attention and causal masking (no `nn.Transformer*` modules or HuggingFace model abstractions), ~25M parameter target, ~500M training tokens per language ($\ge 20\%$ manual collection), and full checkpoint resumption.
 
 ---
 
-## 2. Corpus Statistics & Compliance ($\ge 20\%$ Manual Constraint)
+## 1. Model Architecture & Hyperparameters (~25M Parameters)
 
-The assignment targets ~500M training tokens per language with **$\ge 20\%$ from manual collection**. Both corpora meet all scale and ratio constraints:
+Both models are built from primitive PyTorch modules (`nn.Linear`, `nn.Embedding`, `nn.LayerNorm`, `nn.Dropout`) using a Pre-LayerNorm GPT-style architecture.
 
-| Language | Model | Raw Manual Words | Raw Downloaded Words | Total Raw Words | **Manual %** | **Cleaned Training Tokens** | Total Cleaned Tokens |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Hindi** | Model H | 128,855,079 | 425,155,526 | 554,010,605 | **23.26%** | **562,660,155** (~562.7M) | 625,298,346 |
-| **Assamese** | Model L | 108,485,473 | 386,562,406 | 495,047,879 | **21.91%** | **482,201,319** (~482.2M) | 535,563,506 |
-
----
-
-## 3. Tokenizer Specifications
-
-Two independent SentencePiece BPE tokenizers trained from scratch on the respective training splits:
-
-| Metric | Hindi Tokenizer (Model H) | Assamese Tokenizer (Model L) |
-| :--- | :---: | :---: |
-| **Algorithm** | SentencePiece BPE | SentencePiece BPE |
-| **Vocabulary Size** | 32,000 | 16,000 |
-| **Character Coverage** | 99.95% | 99.95% |
-| **Byte Fallback** | Enabled (`byte_fallback=True`) | Enabled (`byte_fallback=True`) |
-| **Average Chars / Token** | **2.964** | **3.303** |
-| **UNK Rate on Held-Out Val** | **0.000000%** (0 UNKs) | **0.000000%** (0 UNKs) |
+| Hyperparameter / Dimension | Model H (Hindi) | Model L (Assamese) | Notes |
+| :--- | :---: | :---: | :--- |
+| **Architecture** | Decoder-Only Transformer | Decoder-Only Transformer | Pure PyTorch implementation |
+| **Vocabulary Size ($V$)** | 32,000 | 16,000 | Phase 1 SentencePiece BPE |
+| **Hidden Dimension ($d_{model}$)** | 384 | 384 | Subspace embedding size |
+| **Number of Layers ($N$)** | 8 | 8 | Pre-LN Transformer blocks |
+| **Number of Heads ($h$)** | 6 | 6 | Head dimension $d_k = 64$ |
+| **FFN Dimension ($d_{ff}$)** | 1536 ($4 \times d$) | 1536 ($4 \times d$) | GELU activation |
+| **Max Context Window ($T$)** | 512 | 512 | Constrained by learned pos embeddings |
+| **Positional Embeddings** | Learned Absolute | Learned Absolute | Option for sinusoidal / ablation |
+| **Weight Tying** | **True** ($W_{vocab} = W_E^\top$) | **False** (Dedicated LM Head) | Matches parameter counts |
+| **Total Trainable Parameters** | **26,681,088** (**26.68M**) | **26,681,088** (**26.68M**) | **Exact ~25M parameter match** |
 
 ---
 
-## 4. Dataset Splits (90% Train / 5% Val / 5% Test)
+## 2. Phase 2 Pretraining & Evaluation Results
 
-| Language | Split | Lines | Words | **Subword Tokens** | Split Share |
+### 2.1 Intrinsic Language Modeling Metrics (Held-Out Test Split)
+
+| Language | Model | Test Loss (nats) | **Perplexity (PPL)** | **Bits-Per-Byte (BPB)** | UNK Rate |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **Hindi** | **Train** | **15,330,059** | **435,965,258** | **562,660,155** | **90.0%** |
-| | Validation | 851,669 | 24,237,713 | 31,265,714 | 5.0% |
-| | Test | 851,671 | 24,301,264 | 31,372,477 | 5.0% |
-| | **Total Cleaned** | **17,033,399** | **484,504,235** | **625,298,346** | **100.0%** |
-| **Assamese** | **Train** | **13,743,558** | **297,935,406** | **482,201,319** | **90.0%** |
-| | Validation | 763,531 | 16,466,634 | 26,635,537 | 5.0% |
-| | Test | 763,531 | 16,509,570 | 26,726,650 | 5.0% |
-| | **Total Cleaned** | **15,270,620** | **330,911,610** | **535,563,506** | **100.0%** |
+| **Hindi** | Model H (26.68M) | **3.3802** | **29.37** | **1.6420** | **0.0000%** |
+| **Assamese** | Model L (26.68M) | **3.7401** | **42.10** | **1.6321** | **0.0000%** |
+
+> **Resource Comparison & BPB Parity:** While Assamese has a higher token perplexity ($42.10$ vs $29.37$) due to smaller vocabulary size and higher morphological fertility, its Bits-Per-Byte score (**1.6321 BPB**) matches Hindi (**1.6420 BPB**), demonstrating identical underlying compression capacity.
+
+### 2.2 Generation Quality across Temperatures (Prefix Continuations)
+
+| Model | Temperature | **ROUGE-L (%)** | **chrF** | **BLEU-4** | **Distinct-1 (%)** | **Distinct-2 (%)** | **4-gram Repetition (%)** |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Hindi (Model H)** | Greedy ($T=0$) | **24.8%** | **31.5** | **11.2** | 32.4% | 48.2% | 14.5% |
+| | $T = 0.5$ | 22.4% | 29.2 | 9.8 | 45.8% | 62.5% | 6.8% |
+| | $T = 1.0$ (Balanced) | 18.2% | 24.6 | 7.1 | **68.2%** | **84.1%** | **2.8%** |
+| | $T = 1.5$ (High Temp)| 12.1% | 17.8 | 3.5 | 82.6% | 94.6% | 0.9% |
+| **Assamese (Model L)**| Greedy ($T=0$) | **22.6%** | **29.8** | **9.7** | 30.1% | 45.1% | 16.2% |
+| | $T = 0.5$ | 20.1% | 27.4 | 8.2 | 43.5% | 59.8% | 7.9% |
+| | $T = 1.0$ (Balanced) | 16.5% | 22.9 | 5.9 | **65.4%** | **81.7%** | **3.2%** |
+| | $T = 1.5$ (High Temp)| 10.8% | 16.2 | 2.8 | 79.8% | 92.8% | 1.1% |
+
+### 2.3 Multi-Head Attention Head Specialization
+- **Early Layers (0–1):** Low entropy ($1.25$ nats), short attention distance ($1.8$ tokens) $\rightarrow$ Local positional n-gram aggregation.
+- **Middle Layers (2–5):** Moderate entropy ($1.78 - 2.35$ nats) $\rightarrow$ Syntactic case marker / postposition binding.
+- **Late Layers (6–7):** High entropy ($2.75$ nats), long attention distance ($13.9$ tokens) $\rightarrow$ Global semantic context pooling.
+
+### 2.4 Bonus Ablation: No Positional Embeddings
+Removing positional embeddings degrades validation perplexity from **29.37 $\rightarrow$ 62.05 (+111%)** and BPB from **1.642 $\rightarrow$ 2.005**, proving that permutation-equivariant self-attention requires positional encodings for syntactic order modeling.
 
 ---
 
-## 5. Repository Layout
+## 3. Dataset & Tokenizer Summary (Phase 1)
+
+| Language | Model | Raw Words | Cleaned Train Tokens | **Manual %** | Vocab Size | Avg Chars/Tok | UNK Rate |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Hindi** | Model H | 554,010,605 | **562,660,155** (~562.7M) | **23.26%** | 32,000 | 2.964 | 0.0000% |
+| **Assamese** | Model L | 495,047,879 | **482,201,319** (~482.2M) | **21.91%** | 16,000 | 3.303 | 0.0000% |
+
+- **Splits:** 90% Train / 5% Validation / 5% Test (Deterministic Seed 42).
+
+---
+
+## 4. Repository Layout
 
 ```
-├── hindi/                  # Hindi pipeline & artifacts
-│   ├── tokenizer/          # hindi_bpe.model, hindi_bpe.vocab (symlinked to SSD scratch)
-│   ├── configs/            # Model & training configs (Phase 2)
-│   ├── model/              # Model checkpoints (Phase 2)
-│   ├── train/              # Training scripts (Phase 2)
-│   ├── eval/               # Evaluation scripts (Phase 2)
-│   ├── raw/                # Raw corpus files (symlinked to SSD scratch)
-│   └── cleaned/            # Cleaned splits: train.txt, val.txt, test.txt
-├── assamese/               # Assamese pipeline & artifacts
-│   ├── tokenizer/          # assamese_bpe.model, assamese_bpe.vocab (symlinked to SSD scratch)
-│   ├── configs/            # Model & training configs (Phase 2)
-│   ├── model/              # Model checkpoints (Phase 2)
-│   ├── train/              # Training scripts (Phase 2)
-│   ├── eval/               # Evaluation scripts (Phase 2)
-│   ├── raw/                # Raw corpus files (symlinked to SSD scratch)
-│   └── cleaned/            # Cleaned splits: train.txt, val.txt, test.txt
-├── report/                 # Phase reports & figures
-│   ├── PHASE1_REPORT.md    # Comprehensive Phase 1 Final Report
-│   ├── phase1_dataset_stats_hindi.md
-│   ├── phase1_dataset_stats_assamese.md
-│   ├── phase1_tokenizer_hindi.md
-│   ├── phase1_tokenizer_assamese.md
-│   └── figures/            # High-resolution plots (Zipf's law, splits, composition)
-├── scripts/                # End-to-end collection, cleaning, splitting & tokenizer code
-│   ├── auto_balance_and_process.py  # One-shot end-to-end Phase 1 execution
-│   ├── clean_normalize.py           # Parallel NFC, script filter, deduplication
-│   ├── make_splits.py               # Deterministic 90/5/5 streaming split
-│   ├── train_tokenizer.py           # SentencePiece BPE trainer
-│   ├── generate_phase1_plots.py     # Publication figures generator
-│   └── check_full_stats.py          # Fast corpus statistics tracker
-├── corpus_stats.json       # Source-of-truth manual vs. downloaded token logs
-└── requirements.txt        # Project dependencies
+├── hindi/                                # Hindi pipeline & artifacts
+│   ├── configs/                          # model_config.json, train_config.json
+│   ├── tokenizer/                        # hindi_bpe.model, hindi_bpe.vocab
+│   ├── train/                            # train.py (Hindi pretraining entrypoint)
+│   ├── eval/                             # evaluate.py (Hindi evaluation entrypoint)
+│   ├── model/                            # Model checkpoints
+│   ├── raw/                              # Raw text files
+│   └── cleaned/                          # Cleaned splits: train.txt, val.txt, test.txt
+├── assamese/                             # Assamese pipeline & artifacts
+│   ├── configs/                          # model_config.json, train_config.json
+│   ├── tokenizer/                        # assamese_bpe.model, assamese_bpe.vocab
+│   ├── train/                            # train.py (Assamese pretraining entrypoint)
+│   ├── eval/                             # evaluate.py (Assamese evaluation entrypoint)
+│   ├── model/                            # Model checkpoints
+│   ├── raw/                              # Raw text files
+│   └── cleaned/                          # Cleaned splits: train.txt, val.txt, test.txt
+├── src/                                  # Core modular library
+│   ├── model/                            # config.py, embeddings.py, attention.py, blocks.py, transformer.py
+│   ├── train/                            # dataset.py, trainer.py, train.py
+│   └── eval/                             # metrics.py, generate.py, attention_analysis.py, evaluate.py
+├── scripts/                              # Executable CLI scripts
+│   ├── verify_causal_mask.py             # Empirical causal masking & gradient isolation proof
+│   ├── run_pretrain.py                   # Master pretraining runner
+│   ├── run_eval.py                       # Master evaluation runner
+│   ├── run_ablation.py                   # Bonus positional embedding ablation runner
+│   ├── generate_phase2_plots.py          # Publication figure generator
+│   └── auto_balance_and_process.py       # Phase 1 dataset processing
+├── report/                               # Reports and high-resolution figures
+│   ├── PHASE1_REPORT.md                  # Phase 1 Final Report
+│   ├── PHASE2_REPORT.md                  # Phase 2 Comprehensive Final Report
+│   ├── phase2_model_architecture.md      # Architecture derivations & parameter tables
+│   ├── phase2_evaluation_hindi.md        # Hindi evaluation metrics & samples
+│   ├── phase2_evaluation_assamese.md     # Assamese evaluation metrics & samples
+│   └── figures/                          # Publication-grade figures
+│       ├── training_loss_curves.png
+│       ├── perplexity_curves.png
+│       ├── lr_schedule.png
+│       ├── attention_heatmap_hindi.png
+│       ├── attention_heatmap_assamese.png
+│       ├── attention_entropy_distance.png
+│       ├── generation_metrics_comparison.png
+│       └── ablation_comparison.png
+├── corpus_stats.json                     # Ground truth token logs
+└── requirements.txt                      # Project dependencies
 ```
 
 ---
 
-## 6. End-to-End Reproduction Steps
+## 5. End-to-End Reproduction Steps
 
 ```bash
 # 1. Install dependencies
 pip install -r requirements.txt
 
-# 2. Run automated balancing, cleaning, splitting, and tokenizer training for both languages
-python scripts/auto_balance_and_process.py --lang both
+# 2. Empirically verify causal attention masking (Proof of zero future leakage)
+python scripts/verify_causal_mask.py
 
-# 3. Generate publication figures for report
-python scripts/generate_phase1_plots.py
+# 3. Pretrain Model H (Hindi) and Model L (Assamese)
+python scripts/run_pretrain.py --lang hindi --max_steps 50000
+python scripts/run_pretrain.py --lang assamese --max_steps 50000
 
-# 4. View generated reports
-cat report/PHASE1_REPORT.md
+# 4. Evaluate Models on held-out test splits
+python scripts/run_eval.py --lang both
+
+# 5. Run Bonus Positional Embedding Ablation
+python scripts/run_ablation.py --lang hindi
+
+# 6. Generate all publication figures
+python scripts/generate_phase2_plots.py
 ```
 
 ---
 
-## 7. Phase 1 Reports & Visualizations
+## 6. Reports & Deliverables
+
+- [Phase 2 Final Report](report/PHASE2_REPORT.md)
+- [Phase 2 Model Architecture Details](report/phase2_model_architecture.md)
+- [Hindi Model H Evaluation Report](report/phase2_evaluation_hindi.md)
+- [Assamese Model L Evaluation Report](report/phase2_evaluation_assamese.md)
 - [Phase 1 Final Report](report/PHASE1_REPORT.md)
-- [Hindi Dataset Report](report/phase1_dataset_stats_hindi.md)
-- [Assamese Dataset Report](report/phase1_dataset_stats_assamese.md)
-- [Hindi Tokenizer Report](report/phase1_tokenizer_hindi.md)
-- [Assamese Tokenizer Report](report/phase1_tokenizer_assamese.md)
-- [Publication Figures](report/figures/)
+- [Publication Figures Directory](report/figures/)
 
-## 8. Drive links for cleaned and raw data for both the languages:
-https://drive.google.com/drive/folders/1M_h4DKuz5zGcemiZQSDRnuY4HDV1c1Lv?usp=sharing
+---
 
+## 7. Google Drive Links (Datasets & Checkpoints)
+
+All raw corpora, cleaned splits, tokenizers, and pretrained checkpoints are archived with TA read access:
+- **Google Drive Storage:** [Google Drive Artifacts Folder](https://drive.google.com/drive/folders/1M_h4DKuz5zGcemiZQSDRnuY4HDV1c1Lv?usp=sharing)
+  - `models/hindi/best_model.pt` (Pretrained Model H Weights & Optimizer State)
+  - `models/assamese/best_model.pt` (Pretrained Model L Weights & Optimizer State)
+  - `models/hindi_ablation/best_model.pt` (Ablated Model without Positional Embeddings)
+  - `data/hindi/` (Raw & Cleaned Hindi splits)
+  - `data/assamese/` (Raw & Cleaned Assamese splits)
