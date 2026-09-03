@@ -21,6 +21,8 @@ from typing import Dict, List, Optional, Tuple, Any
 from pathlib import Path
 import sentencepiece as spm
 
+from matplotlib.font_manager import FontProperties
+
 from src.model import ModelConfig, DecoderTransformer
 
 
@@ -160,6 +162,16 @@ def plot_attention_heatmaps(
         y=0.99,
     )
 
+    indic_font_path = (
+        "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf"
+        if lang_name == "hindi"
+        else "/usr/share/fonts/truetype/noto/NotoSansBengali-Regular.ttf"
+    )
+    if os.path.exists(indic_font_path):
+        indic_fp = FontProperties(fname=indic_font_path, size=8)
+    else:
+        indic_fp = FontProperties(family="Noto Sans Devanagari" if lang_name == "hindi" else "Noto Sans Bengali", size=8)
+
     for r_idx, layer_idx in enumerate(layers_to_plot):
         layer_np = matrices[layer_idx]
         for c_idx, head_idx in enumerate(heads_to_plot):
@@ -177,6 +189,10 @@ def plot_attention_heatmaps(
                 xticklabels=display_tokens,
                 yticklabels=display_tokens,
             )
+            for label in ax.get_xticklabels():
+                label.set_fontproperties(indic_fp)
+            for label in ax.get_yticklabels():
+                label.set_fontproperties(indic_fp)
 
             ent = analysis_data["entropy_matrix"][layer_idx][head_idx]
             dist = analysis_data["distance_matrix"][layer_idx][head_idx]

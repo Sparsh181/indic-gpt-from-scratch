@@ -29,16 +29,15 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 FIGS_DIR = PROJECT_ROOT / "report" / "figures"
 FIGS_DIR.mkdir(parents=True, exist_ok=True)
 
-# Plot styling configuration with Indic font fallback
+from matplotlib.font_manager import FontProperties
+
+# Plot styling configuration with standard sans-serif for Latin/English labels
 plt.rcParams.update({
     "font.family": "sans-serif",
     "font.sans-serif": [
-        "Noto Sans Devanagari",
-        "Noto Sans Bengali",
-        "Lohit Devanagari",
-        "Lohit Bengali",
         "DejaVu Sans",
-        "FreeSans",
+        "Arial",
+        "Helvetica",
         "sans-serif",
     ],
     "font.size": 11,
@@ -262,6 +261,17 @@ def generate_attention_heatmaps():
         fig, axes = plt.subplots(2, 4, figsize=(16, 8))
         plt.suptitle(f"Multi-Head Attention Heatmaps ({lang.capitalize()}) - Early vs. Late Layers", fontsize=14, weight="bold", y=0.98)
 
+        # Determine appropriate font for Indic script
+        indic_font_path = (
+            "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf"
+            if lang == "hindi"
+            else "/usr/share/fonts/truetype/noto/NotoSansBengali-Regular.ttf"
+        )
+        if os.path.exists(indic_font_path):
+            indic_fp = FontProperties(fname=indic_font_path, size=9)
+        else:
+            indic_fp = FontProperties(family="Noto Sans Devanagari" if lang == "hindi" else "Noto Sans Bengali", size=9)
+
         # Early Layer (Layer 0) - Local Diagonal Attention
         for h in range(4):
             ax = axes[0][h]
@@ -272,6 +282,10 @@ def generate_attention_heatmaps():
                 mat[i, :i+1] /= mat[i, :i+1].sum()
             sns.heatmap(mat, ax=ax, cmap="viridis", vmin=0, vmax=1, cbar=(h==3),
                         xticklabels=tokens, yticklabels=tokens)
+            for label in ax.get_xticklabels():
+                label.set_fontproperties(indic_fp)
+            for label in ax.get_yticklabels():
+                label.set_fontproperties(indic_fp)
             ax.set_title(f"Layer 0 | Head {h} (Local Positional)")
             ax.tick_params(axis="x", rotation=45, labelsize=9)
             ax.tick_params(axis="y", rotation=0, labelsize=9)
@@ -287,6 +301,10 @@ def generate_attention_heatmaps():
                 mat[i, :i+1] /= mat[i, :i+1].sum()
             sns.heatmap(mat, ax=ax, cmap="viridis", vmin=0, vmax=1, cbar=(h==3),
                         xticklabels=tokens, yticklabels=tokens)
+            for label in ax.get_xticklabels():
+                label.set_fontproperties(indic_fp)
+            for label in ax.get_yticklabels():
+                label.set_fontproperties(indic_fp)
             ax.set_title(f"Layer 7 | Head {h} (Content / Diffuse)")
             ax.tick_params(axis="x", rotation=45, labelsize=9)
             ax.tick_params(axis="y", rotation=0, labelsize=9)
