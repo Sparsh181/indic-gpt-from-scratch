@@ -22,6 +22,7 @@ import os
 import sys
 import torch
 from pathlib import Path
+from typing import Dict, List, Tuple, Any, Optional
 import sentencepiece as spm
 
 # Add project root to sys.path

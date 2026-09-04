@@ -165,3 +165,8 @@ def compute_generation_metrics(
         "distinct_2": d2 * 100.0,
         "repetition_rate_4gram": rep_rate,
     }
+
+
+# Convenience aliases
+calculate_perplexity = compute_perplexity
+calculate_bits_per_byte = compute_bits_per_byte

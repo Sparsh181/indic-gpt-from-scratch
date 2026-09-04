@@ -4,6 +4,8 @@ src.eval package
 from .metrics import (
     compute_perplexity,
     compute_bits_per_byte,
+    calculate_perplexity,
+    calculate_bits_per_byte,
     compute_generation_metrics,
     compute_distinct_n,
     compute_repetition_rate,
@@ -18,6 +20,8 @@ from .attention_analysis import (
 __all__ = [
     "compute_perplexity",
     "compute_bits_per_byte",
+    "calculate_perplexity",
+    "calculate_bits_per_byte",
     "compute_generation_metrics",
     "compute_distinct_n",
     "compute_repetition_rate",
