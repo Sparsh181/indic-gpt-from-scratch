@@ -27,16 +27,48 @@ mkdir -p "$SCRATCH_DIR"
 cd "$SCRATCH_DIR"
 
 # 1. Unpack datasets to node-local scratch (if not already unpacked)
-if [ ! -d "hindi_unpacked" ]; then
+if [ ! -d "hindi_unpacked" ] || [ -z "$(ls -A hindi_unpacked 2>/dev/null)" ]; then
     echo "Unpacking Hindi dataset to /ssd_scratch..."
     mkdir -p hindi_unpacked
-    unzip -q -o "$DATA_DIR/hindi.zip" -d hindi_unpacked/
+    if [ -f "$SCRATCH_DIR/hindi.zip" ] && [ $(stat -c%s "$SCRATCH_DIR/hindi.zip" 2>/dev/null || echo 0) -lt 10000000 ]; then
+        rm -f "$SCRATCH_DIR/hindi.zip"
+    fi
+    if [ -f "$DATA_DIR/hindi.zip" ] && [ $(stat -c%s "$DATA_DIR/hindi.zip" 2>/dev/null || echo 0) -lt 10000000 ]; then
+        rm -f "$DATA_DIR/hindi.zip"
+    fi
+
+    if [ -f "$SCRATCH_DIR/hindi.zip" ]; then
+        unzip -q -o "$SCRATCH_DIR/hindi.zip" -d hindi_unpacked/
+    elif [ -f "$DATA_DIR/hindi.zip" ]; then
+        unzip -q -o "$DATA_DIR/hindi.zip" -d hindi_unpacked/
+    else
+        echo "Downloading hindi.zip directly to /ssd_scratch from Hugging Face..."
+        wget -c -O "$SCRATCH_DIR/hindi.zip" "https://huggingface.co/datasets/sparks18/lma-hindi-dataset/resolve/main/hindi.zip" || \
+        curl -L -o "$SCRATCH_DIR/hindi.zip" "https://huggingface.co/datasets/sparks18/lma-hindi-dataset/resolve/main/hindi.zip"
+        unzip -q -o "$SCRATCH_DIR/hindi.zip" -d hindi_unpacked/
+    fi
 fi
 
-if [ ! -d "assamese_unpacked" ]; then
+if [ ! -d "assamese_unpacked" ] || [ -z "$(ls -A assamese_unpacked 2>/dev/null)" ]; then
     echo "Unpacking Assamese dataset to /ssd_scratch..."
     mkdir -p assamese_unpacked
-    unzip -q -o "$DATA_DIR/assamese.zip" -d assamese_unpacked/
+    if [ -f "$SCRATCH_DIR/assamese.zip" ] && [ $(stat -c%s "$SCRATCH_DIR/assamese.zip" 2>/dev/null || echo 0) -lt 10000000 ]; then
+        rm -f "$SCRATCH_DIR/assamese.zip"
+    fi
+    if [ -f "$DATA_DIR/assamese.zip" ] && [ $(stat -c%s "$DATA_DIR/assamese.zip" 2>/dev/null || echo 0) -lt 10000000 ]; then
+        rm -f "$DATA_DIR/assamese.zip"
+    fi
+
+    if [ -f "$SCRATCH_DIR/assamese.zip" ]; then
+        unzip -q -o "$SCRATCH_DIR/assamese.zip" -d assamese_unpacked/
+    elif [ -f "$DATA_DIR/assamese.zip" ]; then
+        unzip -q -o "$DATA_DIR/assamese.zip" -d assamese_unpacked/
+    else
+        echo "Downloading assamese.zip directly to /ssd_scratch via gdown..."
+        pip install --quiet gdown
+        gdown --id "1M_R9-YZalx3yq0MuXARdeYFfLZ8uJKHV" -O "$SCRATCH_DIR/assamese.zip"
+        unzip -q -o "$SCRATCH_DIR/assamese.zip" -d assamese_unpacked/
+    fi
 fi
 
 # 2. Dynamically locate the cleaned directories

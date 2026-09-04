@@ -25,10 +25,30 @@ SCRATCH_DIR="/ssd_scratch/${USER}/lma_scratch"
 mkdir -p "$SCRATCH_DIR"
 cd "$SCRATCH_DIR"
 
-if [ ! -d "assamese_unpacked" ]; then
+if [ ! -d "assamese_unpacked" ] || [ -z "$(ls -A assamese_unpacked 2>/dev/null)" ]; then
     echo "Unpacking Assamese dataset to /ssd_scratch..."
     mkdir -p assamese_unpacked
-    unzip -q -o "$DATA_DIR/assamese.zip" -d assamese_unpacked/
+    
+    # Invalidate tiny corrupt files (e.g. gdown error pages or failed downloads < 10MB)
+    if [ -f "$SCRATCH_DIR/assamese.zip" ] && [ $(stat -c%s "$SCRATCH_DIR/assamese.zip" 2>/dev/null || echo 0) -lt 10000000 ]; then
+        rm -f "$SCRATCH_DIR/assamese.zip"
+    fi
+    if [ -f "$DATA_DIR/assamese.zip" ] && [ $(stat -c%s "$DATA_DIR/assamese.zip" 2>/dev/null || echo 0) -lt 10000000 ]; then
+        rm -f "$DATA_DIR/assamese.zip"
+    fi
+
+    if [ -f "$SCRATCH_DIR/assamese.zip" ]; then
+        echo "Using existing $SCRATCH_DIR/assamese.zip..."
+        unzip -q -o "$SCRATCH_DIR/assamese.zip" -d assamese_unpacked/
+    elif [ -f "$DATA_DIR/assamese.zip" ]; then
+        echo "Using existing $DATA_DIR/assamese.zip..."
+        unzip -q -o "$DATA_DIR/assamese.zip" -d assamese_unpacked/
+    else
+        echo "Downloading assamese.zip directly to /ssd_scratch via gdown..."
+        pip install --quiet gdown
+        gdown --id "1M_R9-YZalx3yq0MuXARdeYFfLZ8uJKHV" -O "$SCRATCH_DIR/assamese.zip"
+        unzip -q -o "$SCRATCH_DIR/assamese.zip" -d assamese_unpacked/
+    fi
 fi
 
 ASSAMESE_CLEANED=$(find "$SCRATCH_DIR/assamese_unpacked" -type d -path "*/assamese/cleaned" | head -n 1)

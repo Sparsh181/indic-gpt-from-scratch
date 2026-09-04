@@ -25,10 +25,30 @@ SCRATCH_DIR="/ssd_scratch/${USER}/lma_scratch"
 mkdir -p "$SCRATCH_DIR"
 cd "$SCRATCH_DIR"
 
-if [ ! -d "hindi_unpacked" ]; then
+if [ ! -d "hindi_unpacked" ] || [ -z "$(ls -A hindi_unpacked 2>/dev/null)" ]; then
     echo "Unpacking Hindi dataset to /ssd_scratch..."
     mkdir -p hindi_unpacked
-    unzip -q -o "$DATA_DIR/hindi.zip" -d hindi_unpacked/
+    
+    # Invalidate tiny corrupt files (e.g. gdown error pages or failed downloads < 10MB)
+    if [ -f "$SCRATCH_DIR/hindi.zip" ] && [ $(stat -c%s "$SCRATCH_DIR/hindi.zip" 2>/dev/null || echo 0) -lt 10000000 ]; then
+        rm -f "$SCRATCH_DIR/hindi.zip"
+    fi
+    if [ -f "$DATA_DIR/hindi.zip" ] && [ $(stat -c%s "$DATA_DIR/hindi.zip" 2>/dev/null || echo 0) -lt 10000000 ]; then
+        rm -f "$DATA_DIR/hindi.zip"
+    fi
+
+    if [ -f "$SCRATCH_DIR/hindi.zip" ]; then
+        echo "Using existing $SCRATCH_DIR/hindi.zip..."
+        unzip -q -o "$SCRATCH_DIR/hindi.zip" -d hindi_unpacked/
+    elif [ -f "$DATA_DIR/hindi.zip" ]; then
+        echo "Using existing $DATA_DIR/hindi.zip..."
+        unzip -q -o "$DATA_DIR/hindi.zip" -d hindi_unpacked/
+    else
+        echo "Downloading hindi.zip directly to /ssd_scratch from Hugging Face..."
+        wget -c -O "$SCRATCH_DIR/hindi.zip" "https://huggingface.co/datasets/sparks18/lma-hindi-dataset/resolve/main/hindi.zip" || \
+        curl -L -o "$SCRATCH_DIR/hindi.zip" "https://huggingface.co/datasets/sparks18/lma-hindi-dataset/resolve/main/hindi.zip"
+        unzip -q -o "$SCRATCH_DIR/hindi.zip" -d hindi_unpacked/
+    fi
 fi
 
 HINDI_CLEANED=$(find "$SCRATCH_DIR/hindi_unpacked" -type d -path "*/hindi/cleaned" | head -n 1)
