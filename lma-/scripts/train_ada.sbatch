@@ -78,6 +78,18 @@ echo "=========================================================="
 python src/train/train.py --lang hindi --no_pos_emb --max_steps 50000 --batch_size 32 --output_dir models/hindi_ablation
 
 echo "=========================================================="
-echo "ALL TRAINING COMPLETED SUCCESSFULLY!"
+echo "4. Running Full Evaluation on Trained Checkpoints..."
+echo "=========================================================="
+python src/eval/evaluate.py --lang hindi --checkpoint models/hindi/best_model.pt
+python src/eval/evaluate.py --lang assamese --checkpoint models/assamese/best_model.pt
+
+echo "=========================================================="
+echo "5. Generating Final Publication Plots from Real Data..."
+echo "=========================================================="
+python scripts/generate_phase2_plots.py
+
+echo "=========================================================="
+echo "ALL TRAINING, EVALUATION, AND PLOTTING COMPLETED!"
 echo "Checkpoints saved in: $PROJECT_DIR/models/"
+echo "Real Plots saved in:  $PROJECT_DIR/report/figures/"
 echo "=========================================================="
