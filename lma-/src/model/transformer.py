@@ -143,15 +143,22 @@ class DecoderTransformer(nn.Module):
         # 5. Compute Causal Language Modeling Objective (Cross-Entropy Loss)
         loss = None
         if targets is not None:
-            # Shift tokens so that tokens at position t predict token at position t+1
-            # logits: (B, T-1, V), targets: (B, T-1)
-            shift_logits = logits[..., :-1, :].contiguous()
-            shift_targets = targets[..., 1:].contiguous()
-            loss = F.cross_entropy(
-                shift_logits.view(-1, self.config.vocab_size),
-                shift_targets.view(-1),
-                ignore_index=-100,
-            )
+            if targets.shape == logits.shape[:-1]:
+                # Targets are already shifted causal labels (e.g. from dataset chunking: x = t[:-1], y = t[1:])
+                loss = F.cross_entropy(
+                    logits.view(-1, self.config.vocab_size),
+                    targets.view(-1),
+                    ignore_index=-100,
+                )
+            else:
+                # Sequence length differs: standard causal shift by 1
+                shift_logits = logits[..., :-1, :].contiguous()
+                shift_targets = targets[..., 1:].contiguous()
+                loss = F.cross_entropy(
+                    shift_logits.view(-1, self.config.vocab_size),
+                    shift_targets.view(-1),
+                    ignore_index=-100,
+                )
 
         return {
             "logits": logits,

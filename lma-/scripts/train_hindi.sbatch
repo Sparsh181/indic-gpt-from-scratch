@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH -A research
-#SBATCH -p uall
+#SBATCH -p u22
 #SBATCH -n 8
 #SBATCH --gres=gpu:1
 #SBATCH --mem=32G
@@ -65,7 +65,7 @@ ln -s "$HINDI_CLEANED" hindi/cleaned
 echo "=========================================================="
 echo "Training Hindi Model H (50,000 steps)..."
 echo "=========================================================="
-python src/train/train.py --lang hindi --max_steps 50000 --batch_size 32
+python src/train/train.py --lang hindi --max_steps 50000 --batch_size 16 --grad_accum_steps 2
 
 echo "=========================================================="
 echo "Running Evaluation on Hindi Checkpoint..."

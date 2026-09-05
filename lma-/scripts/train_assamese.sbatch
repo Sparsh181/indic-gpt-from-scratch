@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH -A research
-#SBATCH -p uall
+#SBATCH -p u22
 #SBATCH -n 8
 #SBATCH --gres=gpu:1
 #SBATCH --mem=32G
@@ -65,7 +65,7 @@ ln -s "$ASSAMESE_CLEANED" assamese/cleaned
 echo "=========================================================="
 echo "Training Assamese Model L (50,000 steps)..."
 echo "=========================================================="
-python src/train/train.py --lang assamese --max_steps 50000 --batch_size 32
+python src/train/train.py --lang assamese --max_steps 50000 --batch_size 16 --grad_accum_steps 2
 
 echo "=========================================================="
 echo "Running Evaluation on Assamese Checkpoint..."

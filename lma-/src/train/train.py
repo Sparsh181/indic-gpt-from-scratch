@@ -43,6 +43,8 @@ def parse_args():
     parser.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else "cpu", help="Device to use")
     parser.add_argument("--streaming", action="store_true", help="Enable streaming text dataset")
     parser.add_argument("--no_pos_emb", action="store_true", help="Ablation: Disable positional embeddings")
+    parser.add_argument("--grad_accum_steps", type=int, default=2, help="Number of gradient accumulation steps")
+    parser.add_argument("--no_amp", action="store_true", help="Disable automatic mixed precision (AMP)")
     return parser.parse_args()
 
 
@@ -162,6 +164,8 @@ def main():
         log_interval=args.log_interval,
         device=args.device,
         chars_per_token=chars_per_tok,
+        grad_accum_steps=args.grad_accum_steps,
+        use_amp=not args.no_amp,
     )
 
     if args.resume:

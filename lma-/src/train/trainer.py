@@ -110,6 +110,8 @@ class Trainer:
         log_interval: int = 50,
         device: str = "cuda" if torch.cuda.is_available() else "cpu",
         chars_per_token: float = 3.0,
+        grad_accum_steps: int = 1,
+        use_amp: bool = True,
     ):
         self.model = model.to(device)
         self.config = config
@@ -129,6 +131,10 @@ class Trainer:
         self.log_interval = log_interval
         self.device = device
         self.chars_per_token = chars_per_token
+        self.grad_accum_steps = max(1, grad_accum_steps)
+        is_cuda = (device == "cuda" or (isinstance(device, str) and device.startswith("cuda")))
+        self.use_amp = use_amp and is_cuda and torch.cuda.is_available()
+        self.scaler = torch.cuda.amp.GradScaler(enabled=self.use_amp)
 
         self.optimizer = configure_optimizers(
             self.model,
@@ -143,36 +149,35 @@ class Trainer:
         # Setup CSV log file
         self.csv_log_path = self.output_dir / "training_log.csv"
         if not self.csv_log_path.exists():
-            with open(self.csv_log_path, "w", newline="", encoding="utf-8") as f:
+            with open(self.csv_log_path, "w", newline="") as f:
                 writer = csv.writer(f)
-                writer.writerow(["step", "train_loss", "val_loss", "val_ppl", "val_bpb", "lr", "tok_per_sec", "time_sec"])
+                writer.writerow(["step", "train_loss", "val_loss", "val_ppl", "val_bpb", "lr", "tok_per_sec", "timestamp"])
 
-    def save_checkpoint(self, path: str, is_best: bool = False):
+    def save_checkpoint(self, path_or_filename: str = "best_model.pt", is_best: bool = False):
         """
-        Saves full training checkpoint including weights, optimizer, scheduler state, step, and config.
+        Saves model weights, optimizer state, scheduler state, step count, and validation metrics.
         """
+        path = Path(path_or_filename)
+        if not path.is_absolute() and not str(path).startswith(str(self.output_dir)):
+            path = self.output_dir / path
         ckpt = {
+            "step": self.current_step,
             "model_state_dict": self.model.state_dict(),
             "optimizer_state_dict": self.optimizer.state_dict(),
-            "step": self.current_step,
             "best_val_loss": self.best_val_loss,
             "config": self.config.to_dict(),
             "history": self.history,
         }
         torch.save(ckpt, path)
-        print(f"[CHECKPOINT] Saved checkpoint at step {self.current_step} -> {path}")
-
         if is_best:
-            best_path = self.output_dir / "best_model.pt"
-            torch.save(ckpt, best_path)
-            print(f"[BEST MODEL] Updated best model checkpoint -> {best_path}")
+            torch.save(ckpt, self.output_dir / "best_model.pt")
 
-    def load_checkpoint(self, path: str):
+    def load_checkpoint(self, checkpoint_path: str):
         """
-        Resumes training seamlessly from an existing checkpoint.
+        Restores training state from checkpoint.
         """
-        print(f"[RESUME] Loading checkpoint from {path}...")
-        ckpt = torch.load(path, map_location=self.device)
+        print(f"Loading checkpoint from: {checkpoint_path}")
+        ckpt = torch.load(checkpoint_path, map_location=self.device)
         self.model.load_state_dict(ckpt["model_state_dict"])
         self.optimizer.load_state_dict(ckpt["optimizer_state_dict"])
         self.current_step = ckpt.get("step", 0)
@@ -184,10 +189,6 @@ class Trainer:
     def evaluate(self, max_eval_batches: int = 50) -> Dict[str, float]:
         """
         Evaluates model on validation data, computing Cross-Entropy Loss, Perplexity, and Bits-Per-Byte.
-        
-        Bits-Per-Byte (BPB) Formula:
-            BPB = (CrossEntropyLoss in nats) / (ln(2) * (avg_bytes_per_token))
-            Where ln(2) converts nats to bits, and dividing by bytes_per_token yields bits per UTF-8 byte.
         """
         self.model.eval()
         total_loss = 0.0
@@ -197,8 +198,9 @@ class Trainer:
             if idx >= max_eval_batches:
                 break
             x, y = x.to(self.device), y.to(self.device)
-            out = self.model(x, targets=y)
-            loss = out["loss"]
+            with torch.cuda.amp.autocast(enabled=self.use_amp):
+                out = self.model(x, targets=y)
+                loss = out["loss"]
             total_loss += loss.item()
             total_batches += 1
 
@@ -253,19 +255,35 @@ class Trainer:
             for param_group in self.optimizer.param_groups:
                 param_group["lr"] = lr
 
-            # Forward & Backward Pass
+            # Forward & Backward Pass with Gradient Accumulation & AMP
             self.optimizer.zero_grad(set_to_none=True)
-            out = self.model(x, targets=y)
-            loss = out["loss"]
-            loss.backward()
+            accum_loss = 0.0
+
+            for micro_step in range(self.grad_accum_steps):
+                if micro_step > 0:
+                    try:
+                        x, y = next(train_iter)
+                    except StopIteration:
+                        train_iter = iter(self.train_loader)
+                        x, y = next(train_iter)
+                    x, y = x.to(self.device), y.to(self.device)
+
+                with torch.cuda.amp.autocast(enabled=self.use_amp):
+                    out = self.model(x, targets=y)
+                    loss = out["loss"] / self.grad_accum_steps
+
+                self.scaler.scale(loss).backward()
+                accum_loss += loss.item() * self.grad_accum_steps
 
             # Gradient Clipping
             if self.grad_clip > 0.0:
+                self.scaler.unscale_(self.optimizer)
                 torch.nn.utils.clip_grad_norm_(self.model.parameters(), self.grad_clip)
 
-            self.optimizer.step()
+            self.scaler.step(self.optimizer)
+            self.scaler.update()
 
-            running_loss += loss.item()
+            running_loss += accum_loss
             step_in_epoch += 1
 
             # Logging
@@ -273,7 +291,7 @@ class Trainer:
                 avg_train_loss = running_loss / self.log_interval
                 running_loss = 0.0
                 elapsed = time.time() - step_start
-                tokens_per_sec = (x.size(0) * x.size(1)) / max(1e-5, elapsed)
+                tokens_per_sec = (x.size(0) * self.grad_accum_steps * x.size(1)) / max(1e-5, elapsed)
 
                 print(
                     f"Step {self.current_step:6d}/{self.max_steps} | "

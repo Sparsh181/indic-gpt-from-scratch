@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH -A research
-#SBATCH -p uall
+#SBATCH -p u22
 #SBATCH -n 8
 #SBATCH --gres=gpu:1
 #SBATCH --mem=32G
@@ -95,19 +95,19 @@ ln -s "$ASSAMESE_CLEANED" assamese/cleaned
 echo "=========================================================="
 echo "1. Training Hindi Model H (50,000 steps)..."
 echo "=========================================================="
-python src/train/train.py --lang hindi --max_steps 50000 --batch_size 32
+python src/train/train.py --lang hindi --max_steps 50000 --batch_size 16 --grad_accum_steps 2
 
 # 5. Train Model L (Assamese)
 echo "=========================================================="
 echo "2. Training Assamese Model L (50,000 steps)..."
 echo "=========================================================="
-python src/train/train.py --lang assamese --max_steps 50000 --batch_size 32
+python src/train/train.py --lang assamese --max_steps 50000 --batch_size 16 --grad_accum_steps 2
 
 # 6. (Optional Bonus) Train Hindi Ablation Model
 echo "=========================================================="
 echo "3. (Optional Bonus) Training Hindi Ablation Model..."
 echo "=========================================================="
-python src/train/train.py --lang hindi --no_pos_emb --max_steps 50000 --batch_size 32 --output_dir models/hindi_ablation
+python src/train/train.py --lang hindi --no_pos_emb --max_steps 50000 --batch_size 16 --grad_accum_steps 2 --output_dir models/hindi_ablation
 
 echo "=========================================================="
 echo "4. Running Full Evaluation on Trained Checkpoints..."
