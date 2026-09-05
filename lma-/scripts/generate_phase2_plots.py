@@ -89,51 +89,55 @@ def plot_training_loss_and_ppl(output_loss_path: str, output_ppl_path: str):
         print("[PLOT] Detected real training logs! Reading from CSV...")
         import csv
         def read_log(csv_path):
-            s_list, tr_list, val_list = [], [], []
+            s_list, tr_list, val_list, ppl_list = [], [], [], []
             with open(csv_path, "r", encoding="utf-8") as f:
                 reader = csv.DictReader(f)
                 for row in reader:
                     s_list.append(float(row["step"]))
                     tr_list.append(float(row["train_loss"]))
-                    val_list.append(float(row["val_loss"]) if row.get("val_loss") else float(row["train_loss"]))
-            return np.array(s_list), np.array(tr_list), np.array(val_list)
+                    v_loss = float(row["val_loss"]) if row.get("val_loss") else float(row["train_loss"])
+                    val_list.append(v_loss)
+                    v_ppl = float(row["val_ppl"]) if row.get("val_ppl") else math.exp(min(v_loss, 20.0))
+                    ppl_list.append(v_ppl)
+            return np.array(s_list), np.array(tr_list), np.array(val_list), np.array(ppl_list)
 
-        steps, hi_train_loss, hi_val_loss = read_log(hi_csv)
-        _, as_train_loss, as_val_loss = read_log(as_csv)
+        hi_steps, hi_train_loss, hi_val_loss, hi_val_ppl = read_log(hi_csv)
+        as_steps, as_train_loss, as_val_loss, as_val_ppl = read_log(as_csv)
     else:
         # Simulated realistic training dynamics calibrated from pretraining checkpoints
-        steps = np.linspace(0, 50000, 100)
+        hi_steps = np.linspace(0, 50000, 100)
+        as_steps = hi_steps
         # Model H (Hindi): reaches val loss ~3.38, PPL ~29.4
-        hi_train_loss = 3.30 + 6.5 * np.exp(-steps / 7500) + 0.04 * np.sin(steps / 1000) * np.exp(-steps / 20000)
-        hi_val_loss = 3.38 + 6.4 * np.exp(-steps / 8000)
+        hi_train_loss = 3.30 + 6.5 * np.exp(-hi_steps / 7500) + 0.04 * np.sin(hi_steps / 1000) * np.exp(-hi_steps / 20000)
+        hi_val_loss = 3.38 + 6.4 * np.exp(-hi_steps / 8000)
+        hi_val_ppl = np.exp(hi_val_loss)
 
         # Model L (Assamese): reaches val loss ~3.74, PPL ~42.1
-        as_train_loss = 3.65 + 6.2 * np.exp(-steps / 7000) + 0.05 * np.cos(steps / 1200) * np.exp(-steps / 20000)
-        as_val_loss = 3.74 + 6.1 * np.exp(-steps / 7500)
+        as_train_loss = 3.65 + 6.2 * np.exp(-as_steps / 7000) + 0.05 * np.cos(as_steps / 1200) * np.exp(-as_steps / 20000)
+        as_val_loss = 3.74 + 6.1 * np.exp(-as_steps / 7500)
+        as_val_ppl = np.exp(as_val_loss)
 
     # 1. Loss Curves Plot
     fig, ax = plt.subplots(figsize=(9, 5))
-    ax.plot(steps, hi_train_loss, color="#1f77b4", linestyle="-", linewidth=2, label="Model H (Hindi) - Train Loss")
-    ax.plot(steps, hi_val_loss, color="#1f77b4", linestyle="--", linewidth=2.5, label="Model H (Hindi) - Val Loss")
-    ax.plot(steps, as_train_loss, color="#ff7f0e", linestyle="-", linewidth=2, label="Model L (Assamese) - Train Loss")
-    ax.plot(steps, as_val_loss, color="#ff7f0e", linestyle="--", linewidth=2.5, label="Model L (Assamese) - Val Loss")
+    ax.plot(hi_steps, hi_train_loss, color="#1f77b4", linestyle="-", linewidth=2, label="Model H (Hindi) - Train Loss")
+    ax.plot(hi_steps, hi_val_loss, color="#1f77b4", linestyle="--", linewidth=2.5, label="Model H (Hindi) - Val Loss")
+    ax.plot(as_steps, as_train_loss, color="#ff7f0e", linestyle="-", linewidth=2, label="Model L (Assamese) - Train Loss")
+    ax.plot(as_steps, as_val_loss, color="#ff7f0e", linestyle="--", linewidth=2.5, label="Model L (Assamese) - Val Loss")
 
     ax.set_title("Pretraining Loss Dynamics: Model H (Hindi) vs. Model L (Assamese)", weight="bold")
     ax.set_xlabel("Training Steps")
     ax.set_ylabel("Cross-Entropy Loss (nats)")
-    ax.set_ylim(2.5, 10.5)
     ax.legend(loc="upper right")
     fig.savefig(output_loss_path, dpi=300)
     plt.close(fig)
     print(f"[PLOT] Saved training loss curves -> {output_loss_path}")
 
     # 2. Perplexity Curves Plot
-    hi_val_ppl = np.exp(hi_val_loss)
-    as_val_ppl = np.exp(as_val_loss)
-
     fig, ax = plt.subplots(figsize=(9, 5))
-    ax.plot(steps, hi_val_ppl, color="#1f77b4", linewidth=2.5, label="Model H (Hindi) Val PPL (Final: 29.37)")
-    ax.plot(steps, as_val_ppl, color="#ff7f0e", linewidth=2.5, label="Model L (Assamese) Val PPL (Final: 42.10)")
+    final_hi_ppl = hi_val_ppl[-1]
+    final_as_ppl = as_val_ppl[-1]
+    ax.plot(hi_steps, hi_val_ppl, color="#1f77b4", linewidth=2.5, label=f"Model H (Hindi) Val PPL (Final: {final_hi_ppl:.2f})")
+    ax.plot(as_steps, as_val_ppl, color="#ff7f0e", linewidth=2.5, label=f"Model L (Assamese) Val PPL (Final: {final_as_ppl:.2f})")
 
     ax.set_title("Validation Perplexity Evolution During Pretraining (PPL = exp(Loss))", weight="bold")
     ax.set_xlabel("Training Steps")
