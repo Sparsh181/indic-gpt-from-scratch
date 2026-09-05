@@ -115,11 +115,10 @@ class CausalSelfAttention(nn.Module):
         scale = 1.0 / math.sqrt(self.d_k)
         scores = torch.matmul(q, k.transpose(-2, -1)) * scale  # (B, h, T, T)
 
-        # Step 4: Additive Causal Masking
-        # Mask future positions (where causal_mask == 0) with a large negative constant (-1e9)
+        # Mask future positions (where causal_mask == 0) with -infinity
         # so that softmax assigns strictly 0 probability to future positions.
         mask_slice = self.causal_mask[:, :, :T, :T]  # (1, 1, T, T)
-        scores = scores.masked_fill(mask_slice == 0, float("-1e9"))
+        scores = scores.masked_fill(mask_slice == 0, float("-inf"))
 
         # Step 5: Softmax along Key dimension (last dimension)
         # Produces valid probability distribution over past and current positions: sum_j A_{ij} = 1
