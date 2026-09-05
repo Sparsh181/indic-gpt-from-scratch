@@ -97,7 +97,8 @@ def run_intrinsic_evaluation(
         for i in range(0, len(chunks), batch_size):
             batch_chunks = chunks[i : i + batch_size]
             t = torch.tensor(batch_chunks, dtype=torch.long, device=device)
-            x, y = t[:, :-1], t[:, 1:]
+            x = t[:, :-1].contiguous()
+            y = t[:, 1:].contiguous()
             out = model(x, targets=y)
             total_loss += out["loss"].item()
             total_batches += 1

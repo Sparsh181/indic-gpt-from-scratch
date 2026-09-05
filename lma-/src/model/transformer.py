@@ -146,8 +146,8 @@ class DecoderTransformer(nn.Module):
             if targets.shape == logits.shape[:-1]:
                 # Targets are already shifted causal labels (e.g. from dataset chunking: x = t[:-1], y = t[1:])
                 loss = F.cross_entropy(
-                    logits.view(-1, self.config.vocab_size),
-                    targets.view(-1),
+                    logits.reshape(-1, self.config.vocab_size),
+                    targets.reshape(-1),
                     ignore_index=-100,
                 )
             else:
@@ -155,8 +155,8 @@ class DecoderTransformer(nn.Module):
                 shift_logits = logits[..., :-1, :].contiguous()
                 shift_targets = targets[..., 1:].contiguous()
                 loss = F.cross_entropy(
-                    shift_logits.view(-1, self.config.vocab_size),
-                    shift_targets.view(-1),
+                    shift_logits.reshape(-1, self.config.vocab_size),
+                    shift_targets.reshape(-1),
                     ignore_index=-100,
                 )
 
