@@ -155,22 +155,37 @@ class Trainer:
 
     def save_checkpoint(self, path_or_filename: str = "best_model.pt", is_best: bool = False):
         """
-        Saves model weights, optimizer state, scheduler state, step count, and validation metrics.
+        Saves model weights and metrics. To conserve disk quota, best_model.pt only stores
+        model_state_dict and config (~105MB). latest_checkpoint.pt also includes optimizer state.
         """
         path = Path(path_or_filename)
         if not path.is_absolute() and not str(path).startswith(str(self.output_dir)):
             path = self.output_dir / path
+
+        include_optimizer = ("latest" in str(path) or "checkpoint" in str(path))
         ckpt = {
             "step": self.current_step,
             "model_state_dict": self.model.state_dict(),
-            "optimizer_state_dict": self.optimizer.state_dict(),
             "best_val_loss": self.best_val_loss,
             "config": self.config.to_dict(),
             "history": self.history,
         }
-        torch.save(ckpt, path)
-        if is_best:
-            torch.save(ckpt, self.output_dir / "best_model.pt")
+        if include_optimizer:
+            ckpt["optimizer_state_dict"] = self.optimizer.state_dict()
+
+        # Temporary file save + atomic rename prevents corrupt files if interrupted
+        temp_path = path.with_suffix(".tmp")
+        try:
+            torch.save(ckpt, temp_path)
+            if temp_path.exists():
+                temp_path.replace(path)
+        except Exception as e:
+            print(f"[!] Warning: Failed to save checkpoint to {path}: {e}")
+            if temp_path.exists():
+                try:
+                    temp_path.unlink()
+                except OSError:
+                    pass
 
     def load_checkpoint(self, checkpoint_path: str):
         """
@@ -179,7 +194,8 @@ class Trainer:
         print(f"Loading checkpoint from: {checkpoint_path}")
         ckpt = torch.load(checkpoint_path, map_location=self.device)
         self.model.load_state_dict(ckpt["model_state_dict"])
-        self.optimizer.load_state_dict(ckpt["optimizer_state_dict"])
+        if "optimizer_state_dict" in ckpt:
+            self.optimizer.load_state_dict(ckpt["optimizer_state_dict"])
         self.current_step = ckpt.get("step", 0)
         self.best_val_loss = ckpt.get("best_val_loss", float("inf"))
         self.history = ckpt.get("history", [])
@@ -350,17 +366,16 @@ class Trainer:
                 with open(self.output_dir / "metrics_history.json", "w", encoding="utf-8") as f:
                     json.dump(self.history, f, indent=2)
 
-                # Save checkpoint
-                if is_best or self.current_step % self.save_interval == 0:
-                    ckpt_file = self.output_dir / f"checkpoint_step_{self.current_step:06d}.pt"
-                    self.save_checkpoint(str(ckpt_file), is_best=is_best)
+                # Save checkpoint: Only maintain 'best_model.pt' and rolling 'latest_checkpoint.pt'
+                if is_best:
+                    self.save_checkpoint("best_model.pt", is_best=True)
+                if self.current_step % self.save_interval == 0:
+                    self.save_checkpoint("latest_checkpoint.pt", is_best=False)
 
             # Regular Checkpoint saving
             elif self.current_step % self.save_interval == 0:
-                ckpt_file = self.output_dir / f"checkpoint_step_{self.current_step:06d}.pt"
-                self.save_checkpoint(str(ckpt_file), is_best=False)
+                self.save_checkpoint("latest_checkpoint.pt", is_best=False)
 
         # Final checkpoint save
-        final_ckpt = self.output_dir / "final_model.pt"
-        self.save_checkpoint(str(final_ckpt), is_best=False)
+        self.save_checkpoint("latest_checkpoint.pt", is_best=False)
         print(f"[COMPLETE] Pretraining finished after {self.current_step} steps. Total time: {(time.time()-start_time)/60:.1f} mins.")
