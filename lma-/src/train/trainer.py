@@ -52,8 +52,11 @@ def configure_optimizers(
             elif pn.endswith("weight") and isinstance(m, blacklist_weight_modules):
                 no_decay.add(fpn)
 
-    # Validate that all parameters are accounted for
+    # Validate that all parameters are accounted for (filtering out deduplicated tied parameters)
     param_dict = {pn: p for pn, p in model.named_parameters()}
+    decay = {pn for pn in decay if pn in param_dict}
+    no_decay = {pn for pn in no_decay if pn in param_dict}
+
     inter_params = decay & no_decay
     union_params = decay | no_decay
     assert len(inter_params) == 0, f"Parameters {inter_params} in both decay & no_decay groups!"
