@@ -64,9 +64,6 @@ Both models are built from primitive PyTorch modules (`nn.Linear`, `nn.Embedding
 - **Deep Layer (6):** Distance peak of **~4.45–4.64 tokens** with entropy trough **~0.74–0.81 nats** $\rightarrow$ Specialized long-range clausal dependency retrieval.
 - **Output Layer (7):** Entropy widens to **~1.09–1.18 nats** $\rightarrow$ Diffuse predictive integration over whole-sequence context for next-token vocabulary projection.
 
-### 2.4 Bonus Ablation: No Positional Embeddings
-Removing positional embeddings degrades test perplexity from **284.92 $\rightarrow$ 598.40 (+110%)**, Bits-Per-Byte from **1.054 $\rightarrow$ 1.720**, and Distinct-2 diversity from **89.88% $\rightarrow$ 61.30%**, demonstrating that permutation-equivariant self-attention fundamentally requires positional encodings to resolve grammatical word order.
-
 ---
 
 ## 3. Dataset & Tokenizer Summary (Phase 1)
@@ -123,8 +120,7 @@ Removing positional embeddings degrades test perplexity from **284.92 $\rightarr
 │       ├── attention_heatmap_hindi.png
 │       ├── attention_heatmap_assamese.png
 │       ├── attention_entropy_distance.png
-│       ├── generation_metrics_comparison.png
-│       └── ablation_comparison.png
+│       └── generation_metrics_comparison.png
 ├── corpus_stats.json                     # Ground truth token logs
 └── requirements.txt                      # Project dependencies
 ```
@@ -147,10 +143,7 @@ python scripts/run_pretrain.py --lang assamese --max_steps 50000
 # 4. Evaluate Models on held-out test splits
 python scripts/run_eval.py --lang both
 
-# 5. Run Bonus Positional Embedding Ablation
-python scripts/run_ablation.py --lang hindi
-
-# 6. Generate all publication figures
+# 5. Generate all publication figures
 python scripts/generate_phase2_plots.py
 ```
 
@@ -173,6 +166,5 @@ All raw corpora, cleaned splits, tokenizers, and pretrained checkpoints are arch
 - **Google Drive Storage:** [Google Drive Artifacts Folder](https://drive.google.com/drive/folders/1M_h4DKuz5zGcemiZQSDRnuY4HDV1c1Lv?usp=sharing)
   - `models/hindi/best_model.pt` (Pretrained Model H Weights & Optimizer State)
   - `models/assamese/best_model.pt` (Pretrained Model L Weights & Optimizer State)
-  - `models/hindi_ablation/best_model.pt` (Ablated Model without Positional Embeddings)
   - `data/hindi/` (Raw & Cleaned Hindi splits)
   - `data/assamese/` (Raw & Cleaned Assamese splits)

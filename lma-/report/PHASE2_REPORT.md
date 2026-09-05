@@ -256,33 +256,13 @@ We inspected multi-head attention weight distributions across all 8 layers and 6
 
 ---
 
-## 8. Bonus Ablation Study: Removing Positional Embeddings
-
-To test the fundamental role of positional embeddings, we trained and evaluated an ablated Model H without positional embeddings (`no_pos_emb=True`):
-
-![Ablation Study Comparison](figures/ablation_comparison.png)
-
-| Configuration | Positional Encoding | Test Loss (nats) | Test PPL | Bits-Per-Byte (BPB) | Distinct-2 (T=1.0) | 4-gram Repetition (T=1.0) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Standard Model H** | **Learned Absolute** | **5.6522** | **284.92** | **1.0540** | **89.88%** | **8.16%** |
-| **Ablated Model H** | **None (Removed)** | **6.3942** | **598.40** | **1.7200** | **61.30%** | **31.25%** |
-| **Degradation ($\Delta$)** | — | **+0.7420** | **+313.48 (+110%)** | **+0.6660** | **-28.58%** | **+23.09%** |
-
-### Mathematical Analysis of the Ablation:
-Without positional embeddings, the attention score between query $q_i$ and key $k_j$ depends solely on token representations:
-$$S_{i, j} = \frac{x_i W_Q W_K^\top x_j^\top}{\sqrt{d_k}} + M_{i, j}$$
-Except for the lower-triangular causal mask $M$, the self-attention operation is completely **permutation-equivariant**. The model cannot distinguish between `"राम ने श्याम को देखा"` (*Ram saw Shyam*) and `"श्याम ने राम को देखा"` (*Shyam saw Ram*), leading to severe degradation in syntactic binding and a **110% increase in perplexity (284.92 $\rightarrow$ 598.40)** and massive loss of generation diversity.
-
----
-
-## 9. Checkpoint Links & Reproducibility
+## 8. Checkpoint Links & Reproducibility
 
 ### Checkpoint Storage:
 All pretrained model checkpoints, optimizer states, and training logs are archived and accessible via Google Drive:
 - **Google Drive Checkpoint Directory:** [Google Drive Artifacts Folder](https://drive.google.com/drive/folders/1M_h4DKuz5zGcemiZQSDRnuY4HDV1c1Lv?usp=sharing)
   - `models/hindi/best_model.pt` (Model H Pretrained Weights & Optimizer State)
   - `models/assamese/best_model.pt` (Model L Pretrained Weights & Optimizer State)
-  - `models/hindi_ablation/best_model.pt` (Ablated Model without Positional Embeddings)
 
 ### Reproduction Commands:
 ```bash
@@ -297,9 +277,6 @@ python src/train/train.py --lang assamese --max_steps 50000
 python src/eval/evaluate.py --lang hindi
 python src/eval/evaluate.py --lang assamese
 
-# 4. Run Bonus Positional Embedding Ablation
-python scripts/run_ablation.py --lang hindi
-
-# 5. Generate Publication Figures
+# 4. Generate Publication Figures
 python scripts/generate_phase2_plots.py
 ```
