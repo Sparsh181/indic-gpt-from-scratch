@@ -1,0 +1,261 @@
+{
+  "language": "assamese",
+  "pretrained": {
+    "total_evaluated": 300,
+    "correct": 52,
+    "accuracy": 17.33,
+    "categories": {
+      "transitive_ordering": {
+        "total": 100,
+        "correct": 30,
+        "accuracy": 30.0
+      },
+      "numeric_comparison": {
+        "total": 100,
+        "correct": 20,
+        "accuracy": 20.0
+      },
+      "multihop_inequality": {
+        "total": 100,
+        "correct": 2,
+        "accuracy": 2.0
+      }
+    },
+    "sample_outputs": [
+      {
+        "prompt": "তথ্য: আয়াংশ বিহানতকৈ বেগী। বিহান তাৰাতকৈ বেগী। প্ৰশ্ন: আটাইতকৈ বেগী কোন? উত্তৰ:",
+        "target": "আয়াংশ",
+        "prediction": "বিহান বিহান বিহান বিহান",
+        "category": "transitive_ordering",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: দিয়াৰ উচ্চতা 175 ছেন্টিমিটাৰ আৰু ময়ূৰীৰ উচ্চতা 164 ছেন্টিমিটাৰ। প্ৰশ্ন: কোন বেছি ওখ? উত্তৰ:",
+        "target": "দিয়া",
+        "prediction": "ময়ূৰীৰ উচ্চতা 26 ছেন্টি",
+        "category": "numeric_comparison",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: ময়ূৰী অনন্যাতকৈ ডাঙৰ। অনন্যা অৰ্ণৱতকৈ ডাঙৰ। প্ৰশ্ন: ময়ূৰী অৰ্ণৱতকৈ ডাঙৰ নেকি? উত্তৰ:",
+        "target": "হয়",
+        "prediction": "ময়ূৰী অৰ্ণৱতকৈ ডাঙৰ",
+        "category": "multihop_inequality",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: অনন্যা সৌৰভতকৈ ওখ। সৌৰভ তনভীতকৈ ওখ। প্ৰশ্ন: আটাইতকৈ চাপৰ কোন? উত্তৰ:",
+        "target": "তনভী",
+        "prediction": "এই প্ৰশ্নটো কি? উত্তৰ: এই",
+        "category": "transitive_ordering",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: দিয়াৰ বয়স 39 বছৰ আৰু অদ্বৈতৰ বয়স 17 বছৰ। প্ৰশ্ন: কাৰ বয়স বেছি? উত্তৰ:",
+        "target": "দিয়া",
+        "prediction": "কাৰ বয়স 20 বছৰ প্ৰশ্ন:",
+        "category": "numeric_comparison",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: ঈশান ময়ূৰীতকৈ ডাঙৰ। ময়ূৰী সানভীতকৈ ডাঙৰ। প্ৰশ্ন: সানভী ঈশানতকৈ সৰু নেকি? উত্তৰ:",
+        "target": "হয়",
+        "prediction": "ইশান ময়ূৰীতকৈ ডাঙৰ",
+        "category": "multihop_inequality",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: ঈশানী ঈশানতকৈ ওখ। ঈশান আয়াংশতকৈ ওখ। প্ৰশ্ন: আটাইতকৈ ওখ কোন? উত্তৰ:",
+        "target": "ঈশানী",
+        "prediction": "ঈশান আয়াংশতকৈ ওখ কোন",
+        "category": "transitive_ordering",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: অদ্বৈতৰ ওচৰত 93 খন কিতাপ আছে আৰু অনন্যাৰ ওচৰত 25 খন কিতাপ আছে। প্ৰশ্ন: কাৰ ওচৰত বেছি কিতাপ আছে? উত্তৰ:",
+        "target": "অদ্বৈত",
+        "prediction": "কাৰ ওচৰত কিমান কিতাপ আছে? উত্তৰ:",
+        "category": "numeric_comparison",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: অৰ্ণৱ সৌৰভতকৈ ডাঙৰ। সৌৰভ বিহানতকৈ ডাঙৰ। প্ৰশ্ন: বিহান অৰ্ণৱতকৈ সৰু নেকি? উত্তৰ:",
+        "target": "হয়",
+        "prediction": "বিহান অৰ্ণৱ প্ৰশ্ন:",
+        "category": "multihop_inequality",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: ৰুদ্ৰ আৰভতকৈ বুদ্ধিমান। সানভী ৰুদ্ৰতকৈ বুদ্ধিমান। প্ৰশ্ন: আটাইতকৈ বুদ্ধিমান কোন? উত্তৰ:",
+        "target": "সানভী",
+        "prediction": "\"কিছুমান\"ৰ পৰা জনা",
+        "category": "transitive_ordering",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: ছাতিৰ দাম 3130 টকা আৰু কেমেৰাৰ দাম 2240 টকা। প্ৰশ্ন: কোনটো অধিক ব্যয়বহুল? উত্তৰ:",
+        "target": "ছাতি",
+        "prediction": "যদি আপুনি আপোনাৰ বাহনখন ক্ৰয় কৰিব বিচাৰে",
+        "category": "numeric_comparison",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: সৌৰভ অনন্যাতকৈ ডাঙৰ। অনন্যা ঈশানীতকৈ ডাঙৰ। প্ৰশ্ন: ঈশানী সৌৰভতকৈ সৰু নেকি? উত্তৰ:",
+        "target": "হয়",
+        "prediction": "ঈশানীতকৈ ডাঙৰ? উত্তৰ:",
+        "category": "multihop_inequality",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: ঈশান ময়ূৰীতকৈ গধুৰ। আৰভ ঈশানতকৈ গধুৰ। প্ৰশ্ন: আটাইতকৈ গধুৰ কোন? উত্তৰ:",
+        "target": "আৰভ",
+        "prediction": "ঈশান ময়ূৰীতকৈ বেছি",
+        "category": "transitive_ordering",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: সৌৰভৰ উচ্চতা 152 ছেন্টিমিটাৰ আৰু ঈশানৰ উচ্চতা 184 ছেন্টিমিটাৰ। প্ৰশ্ন: কোন চাপৰ? উত্তৰ:",
+        "target": "সৌৰভ",
+        "prediction": "সৌৰভৰ উচ্চতা 20 ছেন্টিমিটাৰ",
+        "category": "numeric_comparison",
+        "correct": true
+      },
+      {
+        "prompt": "তথ্য: ময়ূৰী দিয়াতকৈ ডাঙৰ। দিয়া অদ্বৈততকৈ ডাঙৰ। প্ৰশ্ন: অদ্বৈত ময়ূৰীতকৈ সৰু নেকি? উত্তৰ:",
+        "target": "হয়",
+        "prediction": "ময়ূৰীতকৈ ডাঙৰ প্ৰশ্ন:",
+        "category": "multihop_inequality",
+        "correct": false
+      }
+    ]
+  },
+  "finetuned": {
+    "total_evaluated": 300,
+    "correct": 72,
+    "accuracy": 24.0,
+    "categories": {
+      "transitive_ordering": {
+        "total": 100,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "numeric_comparison": {
+        "total": 100,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "multihop_inequality": {
+        "total": 100,
+        "correct": 72,
+        "accuracy": 72.0
+      }
+    },
+    "sample_outputs": [
+      {
+        "prompt": "তথ্য: আয়াংশ বিহানতকৈ বেগী। বিহান তাৰাতকৈ বেগী। প্ৰশ্ন: আটাইতকৈ বেগী কোন? উত্তৰ:",
+        "target": "আয়াংশ",
+        "prediction": "মৃদুলা",
+        "category": "transitive_ordering",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: দিয়াৰ উচ্চতা 175 ছেন্টিমিটাৰ আৰু ময়ূৰীৰ উচ্চতা 164 ছেন্টিমিটাৰ। প্ৰশ্ন: কোন বেছি ওখ? উত্তৰ:",
+        "target": "দিয়া",
+        "prediction": "তপন",
+        "category": "numeric_comparison",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: ময়ূৰী অনন্যাতকৈ ডাঙৰ। অনন্যা অৰ্ণৱতকৈ ডাঙৰ। প্ৰশ্ন: ময়ূৰী অৰ্ণৱতকৈ ডাঙৰ নেকি? উত্তৰ:",
+        "target": "হয়",
+        "prediction": "হয়",
+        "category": "multihop_inequality",
+        "correct": true
+      },
+      {
+        "prompt": "তথ্য: অনন্যা সৌৰভতকৈ ওখ। সৌৰভ তনভীতকৈ ওখ। প্ৰশ্ন: আটাইতকৈ চাপৰ কোন? উত্তৰ:",
+        "target": "তনভী",
+        "prediction": "নয়ন",
+        "category": "transitive_ordering",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: দিয়াৰ বয়স 39 বছৰ আৰু অদ্বৈতৰ বয়স 17 বছৰ। প্ৰশ্ন: কাৰ বয়স বেছি? উত্তৰ:",
+        "target": "দিয়া",
+        "prediction": "অনামিকা",
+        "category": "numeric_comparison",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: ঈশান ময়ূৰীতকৈ ডাঙৰ। ময়ূৰী সানভীতকৈ ডাঙৰ। প্ৰশ্ন: সানভী ঈশানতকৈ সৰু নেকি? উত্তৰ:",
+        "target": "হয়",
+        "prediction": "হয়",
+        "category": "multihop_inequality",
+        "correct": true
+      },
+      {
+        "prompt": "তথ্য: ঈশানী ঈশানতকৈ ওখ। ঈশান আয়াংশতকৈ ওখ। প্ৰশ্ন: আটাইতকৈ ওখ কোন? উত্তৰ:",
+        "target": "ঈশানী",
+        "prediction": "অনামিকা",
+        "category": "transitive_ordering",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: অদ্বৈতৰ ওচৰত 93 খন কিতাপ আছে আৰু অনন্যাৰ ওচৰত 25 খন কিতাপ আছে। প্ৰশ্ন: কাৰ ওচৰত বেছি কিতাপ আছে? উত্তৰ:",
+        "target": "অদ্বৈত",
+        "prediction": "অনামিকা",
+        "category": "numeric_comparison",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: অৰ্ণৱ সৌৰভতকৈ ডাঙৰ। সৌৰভ বিহানতকৈ ডাঙৰ। প্ৰশ্ন: বিহান অৰ্ণৱতকৈ সৰু নেকি? উত্তৰ:",
+        "target": "হয়",
+        "prediction": "হয়",
+        "category": "multihop_inequality",
+        "correct": true
+      },
+      {
+        "prompt": "তথ্য: ৰুদ্ৰ আৰভতকৈ বুদ্ধিমান। সানভী ৰুদ্ৰতকৈ বুদ্ধিমান। প্ৰশ্ন: আটাইতকৈ বুদ্ধিমান কোন? উত্তৰ:",
+        "target": "সানভী",
+        "prediction": "জাহ্নৱী",
+        "category": "transitive_ordering",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: ছাতিৰ দাম 3130 টকা আৰু কেমেৰাৰ দাম 2240 টকা। প্ৰশ্ন: কোনটো অধিক ব্যয়বহুল? উত্তৰ:",
+        "target": "ছাতি",
+        "prediction": "মেজ",
+        "category": "numeric_comparison",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: সৌৰভ অনন্যাতকৈ ডাঙৰ। অনন্যা ঈশানীতকৈ ডাঙৰ। প্ৰশ্ন: ঈশানী সৌৰভতকৈ সৰু নেকি? উত্তৰ:",
+        "target": "হয়",
+        "prediction": "হয়",
+        "category": "multihop_inequality",
+        "correct": true
+      },
+      {
+        "prompt": "তথ্য: ঈশান ময়ূৰীতকৈ গধুৰ। আৰভ ঈশানতকৈ গধুৰ। প্ৰশ্ন: আটাইতকৈ গধুৰ কোন? উত্তৰ:",
+        "target": "আৰভ",
+        "prediction": "মৌচুমী",
+        "category": "transitive_ordering",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: সৌৰভৰ উচ্চতা 152 ছেন্টিমিটাৰ আৰু ঈশানৰ উচ্চতা 184 ছেন্টিমিটাৰ। প্ৰশ্ন: কোন চাপৰ? উত্তৰ:",
+        "target": "সৌৰভ",
+        "prediction": "ধ্ৰুৱ",
+        "category": "numeric_comparison",
+        "correct": false
+      },
+      {
+        "prompt": "তথ্য: ময়ূৰী দিয়াতকৈ ডাঙৰ। দিয়া অদ্বৈততকৈ ডাঙৰ। প্ৰশ্ন: অদ্বৈত ময়ূৰীতকৈ সৰু নেকি? উত্তৰ:",
+        "target": "হয়",
+        "prediction": "হয়",
+        "category": "multihop_inequality",
+        "correct": true
+      }
+    ]
+  }
+}

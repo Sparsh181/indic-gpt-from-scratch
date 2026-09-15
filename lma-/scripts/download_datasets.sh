@@ -8,7 +8,9 @@ set -e
 echo "=== Step 1: Installing/verifying gdown ==="
 pip install --quiet gdown
 
-if [ -d "/ssd_scratch" ]; then
+if [ -d "/share1/${USER}" ]; then
+    DATA_DIR="/share1/${USER}/lma_data"
+elif [ -d "/ssd_scratch" ]; then
     DATA_DIR="/ssd_scratch/${USER}/lma_scratch"
 else
     DATA_DIR="$HOME/lma_data"

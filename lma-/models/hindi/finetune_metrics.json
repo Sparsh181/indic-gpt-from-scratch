@@ -1,0 +1,8 @@
+{
+  "language": "hindi",
+  "max_steps": 600,
+  "best_val_loss": 0.2575,
+  "best_val_accuracy": 78.0,
+  "total_time_seconds": 166.51,
+  "best_checkpoint": "/home2/sparsh.bhartia/individual-project-Sparsh181/lma-/models/hindi/best_finetuned_model.pt"
+}

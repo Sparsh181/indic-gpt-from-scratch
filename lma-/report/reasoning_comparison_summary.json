@@ -1,0 +1,524 @@
+{
+  "hindi": {
+    "language": "hindi",
+    "pretrained": {
+      "total_evaluated": 300,
+      "correct": 14,
+      "accuracy": 4.67,
+      "categories": {
+        "transitive_ordering": {
+          "total": 100,
+          "correct": 4,
+          "accuracy": 4.0
+        },
+        "numeric_comparison": {
+          "total": 100,
+          "correct": 9,
+          "accuracy": 9.0
+        },
+        "multihop_inequality": {
+          "total": 100,
+          "correct": 1,
+          "accuracy": 1.0
+        }
+      },
+      "sample_outputs": [
+        {
+          "prompt": "तथ्य: रुद्र की आयु अयांश से अधिक है। अयांश की आयु सान्वी से अधिक है। प्रश्न: सबसे बड़ा कौन है? उत्तर:",
+          "target": "रुद्र",
+          "prediction": "यह प्रश्न: क्या है? उत्तर:",
+          "category": "transitive_ordering",
+          "correct": false
+        },
+        {
+          "prompt": "तथ्य: तन्वी की आयु 30 वर्ष है और कबीर की आयु 19 वर्ष है। प्रश्न: किसकी आयु अधिक है? उत्तर:",
+          "target": "तन्वी",
+          "prediction": "क्या आप जानते हैं कि कबीर की आयु",
+          "category": "numeric_comparison",
+          "correct": false
+        },
+        {
+          "prompt": "तथ्य: अनन्या मायरा से बड़ा है। तारा अनन्या से बड़ा है। प्रश्न: क्या मायरा तारा से छोटा है? उत्तर:",
+          "target": "हाँ",
+          "prediction": "क्या मायरा तारा से बड़ा है?",
+          "category": "multihop_inequality",
+          "correct": false
+        },
+        {
+          "prompt": "तथ्य: दिया तन्वी से अधिक भारी है। इशानी दिया से अधिक भारी है। प्रश्न: सबसे हल्का कौन है? उत्तर:",
+          "target": "तन्वी",
+          "prediction": "यह एक बहुत बड़ा है यह एक",
+          "category": "transitive_ordering",
+          "correct": false
+        },
+        {
+          "prompt": "तथ्य: इशानी की ऊंचाई 190 सेमी है और मायरा की ऊंचाई 167 सेमी है। प्रश्न: कौन छोटा है? उत्तर:",
+          "target": "मायरा",
+          "prediction": "क्या आप जानते हैं कि क्या आप जानते",
+          "category": "numeric_comparison",
+          "correct": false
+        },
+        {
+          "prompt": "तथ्य: कबीर तारा से बड़ा है। तारा सान्वी से बड़ा है। प्रश्न: क्या सान्वी कबीर से छोटा है? उत्तर:",
+          "target": "हाँ",
+          "prediction": "कबीर ने कहा कि कबीर ने कहा कि",
+          "category": "multihop_inequality",
+          "correct": false
+        },
+        {
+          "prompt": "तथ्य: मायरा कबीर से अधिक होशियार है। सान्वी मायरा से अधिक होशियार है। प्रश्न: सबसे कम होशियार कौन है? उत्तर:",
+          "target": "कबीर",
+          "prediction": "यह तो यह तो एक ही है",
+          "category": "transitive_ordering",
+          "correct": false
+        },
+        {
+          "prompt": "तथ्य: विहान के पास 72 पुस्तकें हैं और आरव के पास 45 पुस्तकें हैं। प्रश्न: किसके पास अधिक पुस्तकें हैं? उत्तर:",
+          "target": "विहान",
+          "prediction": "क्या आप जानते हैं कि क्या आप जानते",
+          "category": "numeric_comparison",
+          "correct": false
+        },
+        {
+          "prompt": "तथ्य: विहान तन्वी से बड़ा है। तन्वी अयांश से बड़ा है। प्रश्न: क्या अयांश विहान से बड़ा है? उत्तर:",
+          "target": "नहीं",
+          "prediction": "क्या आप जानते हैं कि क्या आप जानते",
+          "category": "multihop_inequality",
+          "correct": false
+        },
+        {
+          "prompt": "तथ्य: सान्वी की आयु रुद्र से अधिक है। रुद्र की आयु आरव से अधिक है। प्रश्न: सबसे छोटा कौन है? उत्तर:",
+          "target": "आरव",
+          "prediction": "यह एक बहुत बड़ा कारण है यह",
+          "category": "transitive_ordering",
+          "correct": false
+        },
+        {
+          "prompt": "तथ्य: अद्वैत के पास 15 पुस्तकें हैं और अयांश के पास 40 पुस्तकें हैं। प्रश्न: किसके पास अधिक पुस्तकें हैं? उत्तर:",
+          "target": "अयांश",
+          "prediction": "क्या आप जानते हैं कि क्या आप जानते",
+          "category": "numeric_comparison",
+          "correct": false
+        },
+        {
+          "prompt": "तथ्य: आरव अद्वैत से बड़ा है। सान्वी आरव से बड़ा है। प्रश्न: क्या अद्वैत सान्वी से बड़ा है? उत्तर:",
+          "target": "नहीं",
+          "prediction": "क्या अद्वैत से बड़ा है? उत्तर:",
+          "category": "multihop_inequality",
+          "correct": false
+        },
+        {
+          "prompt": "तथ्य: अद्वैत की आयु कबीर से अधिक है। कबीर की आयु शौर्य से अधिक है। प्रश्न: सबसे छोटा कौन है? उत्तर:",
+          "target": "शौर्य",
+          "prediction": "कबीर ने कहा कि कबीर ने अपने जीवन",
+          "category": "transitive_ordering",
+          "correct": false
+        },
+        {
+          "prompt": "तथ्य: ईशान के पास 47 पुस्तकें हैं और अयांश के पास 8 पुस्तकें हैं। प्रश्न: किसके पास कम पुस्तकें हैं? उत्तर:",
+          "target": "अयांश",
+          "prediction": "क्या आप जानते हैं कि क्या आप जानते",
+          "category": "numeric_comparison",
+          "correct": false
+        },
+        {
+          "prompt": "तथ्य: अद्वैत कबीर से बड़ा है। सान्वी अद्वैत से बड़ा है। प्रश्न: क्या कबीर सान्वी से बड़ा है? उत्तर:",
+          "target": "नहीं",
+          "prediction": "क्या कबीर ने कहा था कि कबीर ने",
+          "category": "multihop_inequality",
+          "correct": false
+        }
+      ]
+    },
+    "finetuned": {
+      "total_evaluated": 300,
+      "correct": 149,
+      "accuracy": 49.67,
+      "categories": {
+        "transitive_ordering": {
+          "total": 100,
+          "correct": 48,
+          "accuracy": 48.0
+        },
+        "numeric_comparison": {
+          "total": 100,
+          "correct": 38,
+          "accuracy": 38.0
+        },
+        "multihop_inequality": {
+          "total": 100,
+          "correct": 63,
+          "accuracy": 63.0
+        }
+      },
+      "sample_outputs": [
+        {
+          "prompt": "तथ्य: रुद्र की आयु अयांश से अधिक है। अयांश की आयु सान्वी से अधिक है। प्रश्न: सबसे बड़ा कौन है? उत्तर:",
+          "target": "रुद्र",
+          "prediction": "शिव",
+          "category": "transitive_ordering",
+          "correct": false
+        },
+        {
+          "prompt": "तथ्य: तन्वी की आयु 30 वर्ष है और कबीर की आयु 19 वर्ष है। प्रश्न: किसकी आयु अधिक है? उत्तर:",
+          "target": "तन्वी",
+          "prediction": "कबीर",
+          "category": "numeric_comparison",
+          "correct": false
+        },
+        {
+          "prompt": "तथ्य: अनन्या मायरा से बड़ा है। तारा अनन्या से बड़ा है। प्रश्न: क्या मायरा तारा से छोटा है? उत्तर:",
+          "target": "हाँ",
+          "prediction": "हाँ",
+          "category": "multihop_inequality",
+          "correct": true
+        },
+        {
+          "prompt": "तथ्य: दिया तन्वी से अधिक भारी है। इशानी दिया से अधिक भारी है। प्रश्न: सबसे हल्का कौन है? उत्तर:",
+          "target": "तन्वी",
+          "prediction": "मां है? मां",
+          "category": "transitive_ordering",
+          "correct": false
+        },
+        {
+          "prompt": "तथ्य: इशानी की ऊंचाई 190 सेमी है और मायरा की ऊंचाई 167 सेमी है। प्रश्न: कौन छोटा है? उत्तर:",
+          "target": "मायरा",
+          "prediction": "मायरा",
+          "category": "numeric_comparison",
+          "correct": true
+        },
+        {
+          "prompt": "तथ्य: कबीर तारा से बड़ा है। तारा सान्वी से बड़ा है। प्रश्न: क्या सान्वी कबीर से छोटा है? उत्तर:",
+          "target": "हाँ",
+          "prediction": "हाँ",
+          "category": "multihop_inequality",
+          "correct": true
+        },
+        {
+          "prompt": "तथ्य: मायरा कबीर से अधिक होशियार है। सान्वी मायरा से अधिक होशियार है। प्रश्न: सबसे कम होशियार कौन है? उत्तर:",
+          "target": "कबीर",
+          "prediction": "सान्वी कबीर",
+          "category": "transitive_ordering",
+          "correct": true
+        },
+        {
+          "prompt": "तथ्य: विहान के पास 72 पुस्तकें हैं और आरव के पास 45 पुस्तकें हैं। प्रश्न: किसके पास अधिक पुस्तकें हैं? उत्तर:",
+          "target": "विहान",
+          "prediction": "विहान",
+          "category": "numeric_comparison",
+          "correct": true
+        },
+        {
+          "prompt": "तथ्य: विहान तन्वी से बड़ा है। तन्वी अयांश से बड़ा है। प्रश्न: क्या अयांश विहान से बड़ा है? उत्तर:",
+          "target": "नहीं",
+          "prediction": "नहीं",
+          "category": "multihop_inequality",
+          "correct": true
+        },
+        {
+          "prompt": "तथ्य: सान्वी की आयु रुद्र से अधिक है। रुद्र की आयु आरव से अधिक है। प्रश्न: सबसे छोटा कौन है? उत्तर:",
+          "target": "आरव",
+          "prediction": "आरव",
+          "category": "transitive_ordering",
+          "correct": true
+        },
+        {
+          "prompt": "तथ्य: अद्वैत के पास 15 पुस्तकें हैं और अयांश के पास 40 पुस्तकें हैं। प्रश्न: किसके पास अधिक पुस्तकें हैं? उत्तर:",
+          "target": "अयांश",
+          "prediction": "दोनों",
+          "category": "numeric_comparison",
+          "correct": false
+        },
+        {
+          "prompt": "तथ्य: आरव अद्वैत से बड़ा है। सान्वी आरव से बड़ा है। प्रश्न: क्या अद्वैत सान्वी से बड़ा है? उत्तर:",
+          "target": "नहीं",
+          "prediction": "नहीं",
+          "category": "multihop_inequality",
+          "correct": true
+        },
+        {
+          "prompt": "तथ्य: अद्वैत की आयु कबीर से अधिक है। कबीर की आयु शौर्य से अधिक है। प्रश्न: सबसे छोटा कौन है? उत्तर:",
+          "target": "शौर्य",
+          "prediction": "शौर्य",
+          "category": "transitive_ordering",
+          "correct": true
+        },
+        {
+          "prompt": "तथ्य: ईशान के पास 47 पुस्तकें हैं और अयांश के पास 8 पुस्तकें हैं। प्रश्न: किसके पास कम पुस्तकें हैं? उत्तर:",
+          "target": "अयांश",
+          "prediction": "ईशान",
+          "category": "numeric_comparison",
+          "correct": false
+        },
+        {
+          "prompt": "तथ्य: अद्वैत कबीर से बड़ा है। सान्वी अद्वैत से बड़ा है। प्रश्न: क्या कबीर सान्वी से बड़ा है? उत्तर:",
+          "target": "नहीं",
+          "prediction": "नहीं",
+          "category": "multihop_inequality",
+          "correct": true
+        }
+      ]
+    }
+  },
+  "assamese": {
+    "language": "assamese",
+    "pretrained": {
+      "total_evaluated": 300,
+      "correct": 52,
+      "accuracy": 17.33,
+      "categories": {
+        "transitive_ordering": {
+          "total": 100,
+          "correct": 30,
+          "accuracy": 30.0
+        },
+        "numeric_comparison": {
+          "total": 100,
+          "correct": 20,
+          "accuracy": 20.0
+        },
+        "multihop_inequality": {
+          "total": 100,
+          "correct": 2,
+          "accuracy": 2.0
+        }
+      },
+      "sample_outputs": [
+        {
+          "prompt": "তথ্য: আয়াংশ বিহানতকৈ বেগী। বিহান তাৰাতকৈ বেগী। প্ৰশ্ন: আটাইতকৈ বেগী কোন? উত্তৰ:",
+          "target": "আয়াংশ",
+          "prediction": "বিহান বিহান বিহান বিহান",
+          "category": "transitive_ordering",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: দিয়াৰ উচ্চতা 175 ছেন্টিমিটাৰ আৰু ময়ূৰীৰ উচ্চতা 164 ছেন্টিমিটাৰ। প্ৰশ্ন: কোন বেছি ওখ? উত্তৰ:",
+          "target": "দিয়া",
+          "prediction": "ময়ূৰীৰ উচ্চতা 26 ছেন্টি",
+          "category": "numeric_comparison",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: ময়ূৰী অনন্যাতকৈ ডাঙৰ। অনন্যা অৰ্ণৱতকৈ ডাঙৰ। প্ৰশ্ন: ময়ূৰী অৰ্ণৱতকৈ ডাঙৰ নেকি? উত্তৰ:",
+          "target": "হয়",
+          "prediction": "ময়ূৰী অৰ্ণৱতকৈ ডাঙৰ",
+          "category": "multihop_inequality",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: অনন্যা সৌৰভতকৈ ওখ। সৌৰভ তনভীতকৈ ওখ। প্ৰশ্ন: আটাইতকৈ চাপৰ কোন? উত্তৰ:",
+          "target": "তনভী",
+          "prediction": "এই প্ৰশ্নটো কি? উত্তৰ: এই",
+          "category": "transitive_ordering",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: দিয়াৰ বয়স 39 বছৰ আৰু অদ্বৈতৰ বয়স 17 বছৰ। প্ৰশ্ন: কাৰ বয়স বেছি? উত্তৰ:",
+          "target": "দিয়া",
+          "prediction": "কাৰ বয়স 20 বছৰ প্ৰশ্ন:",
+          "category": "numeric_comparison",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: ঈশান ময়ূৰীতকৈ ডাঙৰ। ময়ূৰী সানভীতকৈ ডাঙৰ। প্ৰশ্ন: সানভী ঈশানতকৈ সৰু নেকি? উত্তৰ:",
+          "target": "হয়",
+          "prediction": "ইশান ময়ূৰীতকৈ ডাঙৰ",
+          "category": "multihop_inequality",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: ঈশানী ঈশানতকৈ ওখ। ঈশান আয়াংশতকৈ ওখ। প্ৰশ্ন: আটাইতকৈ ওখ কোন? উত্তৰ:",
+          "target": "ঈশানী",
+          "prediction": "ঈশান আয়াংশতকৈ ওখ কোন",
+          "category": "transitive_ordering",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: অদ্বৈতৰ ওচৰত 93 খন কিতাপ আছে আৰু অনন্যাৰ ওচৰত 25 খন কিতাপ আছে। প্ৰশ্ন: কাৰ ওচৰত বেছি কিতাপ আছে? উত্তৰ:",
+          "target": "অদ্বৈত",
+          "prediction": "কাৰ ওচৰত কিমান কিতাপ আছে? উত্তৰ:",
+          "category": "numeric_comparison",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: অৰ্ণৱ সৌৰভতকৈ ডাঙৰ। সৌৰভ বিহানতকৈ ডাঙৰ। প্ৰশ্ন: বিহান অৰ্ণৱতকৈ সৰু নেকি? উত্তৰ:",
+          "target": "হয়",
+          "prediction": "বিহান অৰ্ণৱ প্ৰশ্ন:",
+          "category": "multihop_inequality",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: ৰুদ্ৰ আৰভতকৈ বুদ্ধিমান। সানভী ৰুদ্ৰতকৈ বুদ্ধিমান। প্ৰশ্ন: আটাইতকৈ বুদ্ধিমান কোন? উত্তৰ:",
+          "target": "সানভী",
+          "prediction": "\"কিছুমান\"ৰ পৰা জনা",
+          "category": "transitive_ordering",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: ছাতিৰ দাম 3130 টকা আৰু কেমেৰাৰ দাম 2240 টকা। প্ৰশ্ন: কোনটো অধিক ব্যয়বহুল? উত্তৰ:",
+          "target": "ছাতি",
+          "prediction": "যদি আপুনি আপোনাৰ বাহনখন ক্ৰয় কৰিব বিচাৰে",
+          "category": "numeric_comparison",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: সৌৰভ অনন্যাতকৈ ডাঙৰ। অনন্যা ঈশানীতকৈ ডাঙৰ। প্ৰশ্ন: ঈশানী সৌৰভতকৈ সৰু নেকি? উত্তৰ:",
+          "target": "হয়",
+          "prediction": "ঈশানীতকৈ ডাঙৰ? উত্তৰ:",
+          "category": "multihop_inequality",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: ঈশান ময়ূৰীতকৈ গধুৰ। আৰভ ঈশানতকৈ গধুৰ। প্ৰশ্ন: আটাইতকৈ গধুৰ কোন? উত্তৰ:",
+          "target": "আৰভ",
+          "prediction": "ঈশান ময়ূৰীতকৈ বেছি",
+          "category": "transitive_ordering",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: সৌৰভৰ উচ্চতা 152 ছেন্টিমিটাৰ আৰু ঈশানৰ উচ্চতা 184 ছেন্টিমিটাৰ। প্ৰশ্ন: কোন চাপৰ? উত্তৰ:",
+          "target": "সৌৰভ",
+          "prediction": "সৌৰভৰ উচ্চতা 20 ছেন্টিমিটাৰ",
+          "category": "numeric_comparison",
+          "correct": true
+        },
+        {
+          "prompt": "তথ্য: ময়ূৰী দিয়াতকৈ ডাঙৰ। দিয়া অদ্বৈততকৈ ডাঙৰ। প্ৰশ্ন: অদ্বৈত ময়ূৰীতকৈ সৰু নেকি? উত্তৰ:",
+          "target": "হয়",
+          "prediction": "ময়ূৰীতকৈ ডাঙৰ প্ৰশ্ন:",
+          "category": "multihop_inequality",
+          "correct": false
+        }
+      ]
+    },
+    "finetuned": {
+      "total_evaluated": 300,
+      "correct": 72,
+      "accuracy": 24.0,
+      "categories": {
+        "transitive_ordering": {
+          "total": 100,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "numeric_comparison": {
+          "total": 100,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "multihop_inequality": {
+          "total": 100,
+          "correct": 72,
+          "accuracy": 72.0
+        }
+      },
+      "sample_outputs": [
+        {
+          "prompt": "তথ্য: আয়াংশ বিহানতকৈ বেগী। বিহান তাৰাতকৈ বেগী। প্ৰশ্ন: আটাইতকৈ বেগী কোন? উত্তৰ:",
+          "target": "আয়াংশ",
+          "prediction": "মৃদুলা",
+          "category": "transitive_ordering",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: দিয়াৰ উচ্চতা 175 ছেন্টিমিটাৰ আৰু ময়ূৰীৰ উচ্চতা 164 ছেন্টিমিটাৰ। প্ৰশ্ন: কোন বেছি ওখ? উত্তৰ:",
+          "target": "দিয়া",
+          "prediction": "তপন",
+          "category": "numeric_comparison",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: ময়ূৰী অনন্যাতকৈ ডাঙৰ। অনন্যা অৰ্ণৱতকৈ ডাঙৰ। প্ৰশ্ন: ময়ূৰী অৰ্ণৱতকৈ ডাঙৰ নেকি? উত্তৰ:",
+          "target": "হয়",
+          "prediction": "হয়",
+          "category": "multihop_inequality",
+          "correct": true
+        },
+        {
+          "prompt": "তথ্য: অনন্যা সৌৰভতকৈ ওখ। সৌৰভ তনভীতকৈ ওখ। প্ৰশ্ন: আটাইতকৈ চাপৰ কোন? উত্তৰ:",
+          "target": "তনভী",
+          "prediction": "নয়ন",
+          "category": "transitive_ordering",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: দিয়াৰ বয়স 39 বছৰ আৰু অদ্বৈতৰ বয়স 17 বছৰ। প্ৰশ্ন: কাৰ বয়স বেছি? উত্তৰ:",
+          "target": "দিয়া",
+          "prediction": "অনামিকা",
+          "category": "numeric_comparison",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: ঈশান ময়ূৰীতকৈ ডাঙৰ। ময়ূৰী সানভীতকৈ ডাঙৰ। প্ৰশ্ন: সানভী ঈশানতকৈ সৰু নেকি? উত্তৰ:",
+          "target": "হয়",
+          "prediction": "হয়",
+          "category": "multihop_inequality",
+          "correct": true
+        },
+        {
+          "prompt": "তথ্য: ঈশানী ঈশানতকৈ ওখ। ঈশান আয়াংশতকৈ ওখ। প্ৰশ্ন: আটাইতকৈ ওখ কোন? উত্তৰ:",
+          "target": "ঈশানী",
+          "prediction": "অনামিকা",
+          "category": "transitive_ordering",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: অদ্বৈতৰ ওচৰত 93 খন কিতাপ আছে আৰু অনন্যাৰ ওচৰত 25 খন কিতাপ আছে। প্ৰশ্ন: কাৰ ওচৰত বেছি কিতাপ আছে? উত্তৰ:",
+          "target": "অদ্বৈত",
+          "prediction": "অনামিকা",
+          "category": "numeric_comparison",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: অৰ্ণৱ সৌৰভতকৈ ডাঙৰ। সৌৰভ বিহানতকৈ ডাঙৰ। প্ৰশ্ন: বিহান অৰ্ণৱতকৈ সৰু নেকি? উত্তৰ:",
+          "target": "হয়",
+          "prediction": "হয়",
+          "category": "multihop_inequality",
+          "correct": true
+        },
+        {
+          "prompt": "তথ্য: ৰুদ্ৰ আৰভতকৈ বুদ্ধিমান। সানভী ৰুদ্ৰতকৈ বুদ্ধিমান। প্ৰশ্ন: আটাইতকৈ বুদ্ধিমান কোন? উত্তৰ:",
+          "target": "সানভী",
+          "prediction": "জাহ্নৱী",
+          "category": "transitive_ordering",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: ছাতিৰ দাম 3130 টকা আৰু কেমেৰাৰ দাম 2240 টকা। প্ৰশ্ন: কোনটো অধিক ব্যয়বহুল? উত্তৰ:",
+          "target": "ছাতি",
+          "prediction": "মেজ",
+          "category": "numeric_comparison",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: সৌৰভ অনন্যাতকৈ ডাঙৰ। অনন্যা ঈশানীতকৈ ডাঙৰ। প্ৰশ্ন: ঈশানী সৌৰভতকৈ সৰু নেকি? উত্তৰ:",
+          "target": "হয়",
+          "prediction": "হয়",
+          "category": "multihop_inequality",
+          "correct": true
+        },
+        {
+          "prompt": "তথ্য: ঈশান ময়ূৰীতকৈ গধুৰ। আৰভ ঈশানতকৈ গধুৰ। প্ৰশ্ন: আটাইতকৈ গধুৰ কোন? উত্তৰ:",
+          "target": "আৰভ",
+          "prediction": "মৌচুমী",
+          "category": "transitive_ordering",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: সৌৰভৰ উচ্চতা 152 ছেন্টিমিটাৰ আৰু ঈশানৰ উচ্চতা 184 ছেন্টিমিটাৰ। প্ৰশ্ন: কোন চাপৰ? উত্তৰ:",
+          "target": "সৌৰভ",
+          "prediction": "ধ্ৰুৱ",
+          "category": "numeric_comparison",
+          "correct": false
+        },
+        {
+          "prompt": "তথ্য: ময়ূৰী দিয়াতকৈ ডাঙৰ। দিয়া অদ্বৈততকৈ ডাঙৰ। প্ৰশ্ন: অদ্বৈত ময়ূৰীতকৈ সৰু নেকি? উত্তৰ:",
+          "target": "হয়",
+          "prediction": "হয়",
+          "category": "multihop_inequality",
+          "correct": true
+        }
+      ]
+    }
+  }
+}

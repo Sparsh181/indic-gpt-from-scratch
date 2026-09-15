@@ -1,0 +1,261 @@
+{
+  "language": "hindi",
+  "pretrained": {
+    "total_evaluated": 300,
+    "correct": 14,
+    "accuracy": 4.67,
+    "categories": {
+      "transitive_ordering": {
+        "total": 100,
+        "correct": 4,
+        "accuracy": 4.0
+      },
+      "numeric_comparison": {
+        "total": 100,
+        "correct": 9,
+        "accuracy": 9.0
+      },
+      "multihop_inequality": {
+        "total": 100,
+        "correct": 1,
+        "accuracy": 1.0
+      }
+    },
+    "sample_outputs": [
+      {
+        "prompt": "तथ्य: रुद्र की आयु अयांश से अधिक है। अयांश की आयु सान्वी से अधिक है। प्रश्न: सबसे बड़ा कौन है? उत्तर:",
+        "target": "रुद्र",
+        "prediction": "यह प्रश्न: क्या है? उत्तर:",
+        "category": "transitive_ordering",
+        "correct": false
+      },
+      {
+        "prompt": "तथ्य: तन्वी की आयु 30 वर्ष है और कबीर की आयु 19 वर्ष है। प्रश्न: किसकी आयु अधिक है? उत्तर:",
+        "target": "तन्वी",
+        "prediction": "क्या आप जानते हैं कि कबीर की आयु",
+        "category": "numeric_comparison",
+        "correct": false
+      },
+      {
+        "prompt": "तथ्य: अनन्या मायरा से बड़ा है। तारा अनन्या से बड़ा है। प्रश्न: क्या मायरा तारा से छोटा है? उत्तर:",
+        "target": "हाँ",
+        "prediction": "क्या मायरा तारा से बड़ा है?",
+        "category": "multihop_inequality",
+        "correct": false
+      },
+      {
+        "prompt": "तथ्य: दिया तन्वी से अधिक भारी है। इशानी दिया से अधिक भारी है। प्रश्न: सबसे हल्का कौन है? उत्तर:",
+        "target": "तन्वी",
+        "prediction": "यह एक बहुत बड़ा है यह एक",
+        "category": "transitive_ordering",
+        "correct": false
+      },
+      {
+        "prompt": "तथ्य: इशानी की ऊंचाई 190 सेमी है और मायरा की ऊंचाई 167 सेमी है। प्रश्न: कौन छोटा है? उत्तर:",
+        "target": "मायरा",
+        "prediction": "क्या आप जानते हैं कि क्या आप जानते",
+        "category": "numeric_comparison",
+        "correct": false
+      },
+      {
+        "prompt": "तथ्य: कबीर तारा से बड़ा है। तारा सान्वी से बड़ा है। प्रश्न: क्या सान्वी कबीर से छोटा है? उत्तर:",
+        "target": "हाँ",
+        "prediction": "कबीर ने कहा कि कबीर ने कहा कि",
+        "category": "multihop_inequality",
+        "correct": false
+      },
+      {
+        "prompt": "तथ्य: मायरा कबीर से अधिक होशियार है। सान्वी मायरा से अधिक होशियार है। प्रश्न: सबसे कम होशियार कौन है? उत्तर:",
+        "target": "कबीर",
+        "prediction": "यह तो यह तो एक ही है",
+        "category": "transitive_ordering",
+        "correct": false
+      },
+      {
+        "prompt": "तथ्य: विहान के पास 72 पुस्तकें हैं और आरव के पास 45 पुस्तकें हैं। प्रश्न: किसके पास अधिक पुस्तकें हैं? उत्तर:",
+        "target": "विहान",
+        "prediction": "क्या आप जानते हैं कि क्या आप जानते",
+        "category": "numeric_comparison",
+        "correct": false
+      },
+      {
+        "prompt": "तथ्य: विहान तन्वी से बड़ा है। तन्वी अयांश से बड़ा है। प्रश्न: क्या अयांश विहान से बड़ा है? उत्तर:",
+        "target": "नहीं",
+        "prediction": "क्या आप जानते हैं कि क्या आप जानते",
+        "category": "multihop_inequality",
+        "correct": false
+      },
+      {
+        "prompt": "तथ्य: सान्वी की आयु रुद्र से अधिक है। रुद्र की आयु आरव से अधिक है। प्रश्न: सबसे छोटा कौन है? उत्तर:",
+        "target": "आरव",
+        "prediction": "यह एक बहुत बड़ा कारण है यह",
+        "category": "transitive_ordering",
+        "correct": false
+      },
+      {
+        "prompt": "तथ्य: अद्वैत के पास 15 पुस्तकें हैं और अयांश के पास 40 पुस्तकें हैं। प्रश्न: किसके पास अधिक पुस्तकें हैं? उत्तर:",
+        "target": "अयांश",
+        "prediction": "क्या आप जानते हैं कि क्या आप जानते",
+        "category": "numeric_comparison",
+        "correct": false
+      },
+      {
+        "prompt": "तथ्य: आरव अद्वैत से बड़ा है। सान्वी आरव से बड़ा है। प्रश्न: क्या अद्वैत सान्वी से बड़ा है? उत्तर:",
+        "target": "नहीं",
+        "prediction": "क्या अद्वैत से बड़ा है? उत्तर:",
+        "category": "multihop_inequality",
+        "correct": false
+      },
+      {
+        "prompt": "तथ्य: अद्वैत की आयु कबीर से अधिक है। कबीर की आयु शौर्य से अधिक है। प्रश्न: सबसे छोटा कौन है? उत्तर:",
+        "target": "शौर्य",
+        "prediction": "कबीर ने कहा कि कबीर ने अपने जीवन",
+        "category": "transitive_ordering",
+        "correct": false
+      },
+      {
+        "prompt": "तथ्य: ईशान के पास 47 पुस्तकें हैं और अयांश के पास 8 पुस्तकें हैं। प्रश्न: किसके पास कम पुस्तकें हैं? उत्तर:",
+        "target": "अयांश",
+        "prediction": "क्या आप जानते हैं कि क्या आप जानते",
+        "category": "numeric_comparison",
+        "correct": false
+      },
+      {
+        "prompt": "तथ्य: अद्वैत कबीर से बड़ा है। सान्वी अद्वैत से बड़ा है। प्रश्न: क्या कबीर सान्वी से बड़ा है? उत्तर:",
+        "target": "नहीं",
+        "prediction": "क्या कबीर ने कहा था कि कबीर ने",
+        "category": "multihop_inequality",
+        "correct": false
+      }
+    ]
+  },
+  "finetuned": {
+    "total_evaluated": 300,
+    "correct": 149,
+    "accuracy": 49.67,
+    "categories": {
+      "transitive_ordering": {
+        "total": 100,
+        "correct": 48,
+        "accuracy": 48.0
+      },
+      "numeric_comparison": {
+        "total": 100,
+        "correct": 38,
+        "accuracy": 38.0
+      },
+      "multihop_inequality": {
+        "total": 100,
+        "correct": 63,
+        "accuracy": 63.0
+      }
+    },
+    "sample_outputs": [
+      {
+        "prompt": "तथ्य: रुद्र की आयु अयांश से अधिक है। अयांश की आयु सान्वी से अधिक है। प्रश्न: सबसे बड़ा कौन है? उत्तर:",
+        "target": "रुद्र",
+        "prediction": "शिव",
+        "category": "transitive_ordering",
+        "correct": false
+      },
+      {
+        "prompt": "तथ्य: तन्वी की आयु 30 वर्ष है और कबीर की आयु 19 वर्ष है। प्रश्न: किसकी आयु अधिक है? उत्तर:",
+        "target": "तन्वी",
+        "prediction": "कबीर",
+        "category": "numeric_comparison",
+        "correct": false
+      },
+      {
+        "prompt": "तथ्य: अनन्या मायरा से बड़ा है। तारा अनन्या से बड़ा है। प्रश्न: क्या मायरा तारा से छोटा है? उत्तर:",
+        "target": "हाँ",
+        "prediction": "हाँ",
+        "category": "multihop_inequality",
+        "correct": true
+      },
+      {
+        "prompt": "तथ्य: दिया तन्वी से अधिक भारी है। इशानी दिया से अधिक भारी है। प्रश्न: सबसे हल्का कौन है? उत्तर:",
+        "target": "तन्वी",
+        "prediction": "मां है? मां",
+        "category": "transitive_ordering",
+        "correct": false
+      },
+      {
+        "prompt": "तथ्य: इशानी की ऊंचाई 190 सेमी है और मायरा की ऊंचाई 167 सेमी है। प्रश्न: कौन छोटा है? उत्तर:",
+        "target": "मायरा",
+        "prediction": "मायरा",
+        "category": "numeric_comparison",
+        "correct": true
+      },
+      {
+        "prompt": "तथ्य: कबीर तारा से बड़ा है। तारा सान्वी से बड़ा है। प्रश्न: क्या सान्वी कबीर से छोटा है? उत्तर:",
+        "target": "हाँ",
+        "prediction": "हाँ",
+        "category": "multihop_inequality",
+        "correct": true
+      },
+      {
+        "prompt": "तथ्य: मायरा कबीर से अधिक होशियार है। सान्वी मायरा से अधिक होशियार है। प्रश्न: सबसे कम होशियार कौन है? उत्तर:",
+        "target": "कबीर",
+        "prediction": "सान्वी कबीर",
+        "category": "transitive_ordering",
+        "correct": true
+      },
+      {
+        "prompt": "तथ्य: विहान के पास 72 पुस्तकें हैं और आरव के पास 45 पुस्तकें हैं। प्रश्न: किसके पास अधिक पुस्तकें हैं? उत्तर:",
+        "target": "विहान",
+        "prediction": "विहान",
+        "category": "numeric_comparison",
+        "correct": true
+      },
+      {
+        "prompt": "तथ्य: विहान तन्वी से बड़ा है। तन्वी अयांश से बड़ा है। प्रश्न: क्या अयांश विहान से बड़ा है? उत्तर:",
+        "target": "नहीं",
+        "prediction": "नहीं",
+        "category": "multihop_inequality",
+        "correct": true
+      },
+      {
+        "prompt": "तथ्य: सान्वी की आयु रुद्र से अधिक है। रुद्र की आयु आरव से अधिक है। प्रश्न: सबसे छोटा कौन है? उत्तर:",
+        "target": "आरव",
+        "prediction": "आरव",
+        "category": "transitive_ordering",
+        "correct": true
+      },
+      {
+        "prompt": "तथ्य: अद्वैत के पास 15 पुस्तकें हैं और अयांश के पास 40 पुस्तकें हैं। प्रश्न: किसके पास अधिक पुस्तकें हैं? उत्तर:",
+        "target": "अयांश",
+        "prediction": "दोनों",
+        "category": "numeric_comparison",
+        "correct": false
+      },
+      {
+        "prompt": "तथ्य: आरव अद्वैत से बड़ा है। सान्वी आरव से बड़ा है। प्रश्न: क्या अद्वैत सान्वी से बड़ा है? उत्तर:",
+        "target": "नहीं",
+        "prediction": "नहीं",
+        "category": "multihop_inequality",
+        "correct": true
+      },
+      {
+        "prompt": "तथ्य: अद्वैत की आयु कबीर से अधिक है। कबीर की आयु शौर्य से अधिक है। प्रश्न: सबसे छोटा कौन है? उत्तर:",
+        "target": "शौर्य",
+        "prediction": "शौर्य",
+        "category": "transitive_ordering",
+        "correct": true
+      },
+      {
+        "prompt": "तथ्य: ईशान के पास 47 पुस्तकें हैं और अयांश के पास 8 पुस्तकें हैं। प्रश्न: किसके पास कम पुस्तकें हैं? उत्तर:",
+        "target": "अयांश",
+        "prediction": "ईशान",
+        "category": "numeric_comparison",
+        "correct": false
+      },
+      {
+        "prompt": "तथ्य: अद्वैत कबीर से बड़ा है। सान्वी अद्वैत से बड़ा है। प्रश्न: क्या कबीर सान्वी से बड़ा है? उत्तर:",
+        "target": "नहीं",
+        "prediction": "नहीं",
+        "category": "multihop_inequality",
+        "correct": true
+      }
+    ]
+  }
+}

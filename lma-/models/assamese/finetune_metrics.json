@@ -1,0 +1,8 @@
+{
+  "language": "assamese",
+  "max_steps": 600,
+  "best_val_loss": 0.4005,
+  "best_val_accuracy": 55.0,
+  "total_time_seconds": 152.15,
+  "best_checkpoint": "/home2/sparsh.bhartia/individual-project-Sparsh181/lma-/models/assamese/best_finetuned_model.pt"
+}

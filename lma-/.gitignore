@@ -59,5 +59,7 @@ assamese/raw/*.txt
 assamese/cleaned/*.txt
 
 # OS artifacts
-.DS_Store
-Thumbs.db
+# Scratch / Assignment Specs
+LMA_Individual_Project_v1.pdf
+PHASE3_ROADMAP.md
+pdf_text.txt
