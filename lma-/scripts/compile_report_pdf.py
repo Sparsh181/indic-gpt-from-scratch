@@ -17,7 +17,7 @@ REPORT_DIR = PROJECT_ROOT / "report"
 MD_FILE = REPORT_DIR / "PHASE3_REPORT.md"
 HTML_FILE = REPORT_DIR / "PHASE3_REPORT.html"
 CSS_FILE = REPORT_DIR / "report_style.css"
-PDF_FILE = REPORT_DIR / "PHASE3_FINAL_REPORT.pdf"
+PDF_FILE = REPORT_DIR / "PHASE3_REPORT.pdf"
 
 
 def main():
@@ -93,6 +93,8 @@ window.MathJax = {
     if PDF_FILE.exists():
         size_mb = PDF_FILE.stat().st_size / (1024 * 1024)
         print(f"[SUCCESS] Compiled PDF Report -> {PDF_FILE} ({size_mb:.2f} MB)")
+        # Clean up intermediate HTML build artifact
+        HTML_FILE.unlink(missing_ok=True)
     else:
         print("Failed to generate PDF!")
         sys.exit(1)

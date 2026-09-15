@@ -157,7 +157,7 @@ An ablated Model H was trained with **positional embeddings completely removed**
 │   ├── run_eval.py                       # Master evaluation runner
 │   └── run_ablation.py                   # Bonus positional embedding ablation runner
 ├── report/                               # Reports and publication figures
-│   ├── PHASE3_FINAL_REPORT.pdf           # Consolidated 22-page publication-quality PDF report
+│   ├── PHASE3_REPORT.pdf                 # Consolidated 21-page publication-quality PDF report
 │   ├── PHASE3_REPORT.md                  # Comprehensive Phase 3 markdown report
 │   ├── PHASE2_REPORT.md                  # Phase 2 Final Report
 │   ├── PHASE1_REPORT.md                  # Phase 1 Final Report
@@ -215,7 +215,7 @@ python scripts/compile_report_pdf.py
 
 ## 9. Reports & Deliverables
 
-- [Phase 3 Consolidated Final Report (PDF)](report/PHASE3_FINAL_REPORT.pdf) — Complete 22-page publication-quality scientific report.
+- [Phase 3 Consolidated Final Report (PDF)](report/PHASE3_REPORT.pdf) — Complete 21-page publication-quality scientific report.
 - [Phase 3 Consolidated Final Report (Markdown)](report/PHASE3_REPORT.md)
 - [Phase 2 Final Report](report/PHASE2_REPORT.md)
 - [Phase 1 Final Report](report/PHASE1_REPORT.md)
