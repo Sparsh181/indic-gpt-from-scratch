@@ -23,7 +23,7 @@ export OMP_NUM_THREADS=4
 export OPENBLAS_NUM_THREADS=4
 export MKL_NUM_THREADS=4
 
-PROJECT_DIR="$HOME/individual-project-Sparsh181/lma-"
+PROJECT_DIR="${PROJECT_DIR:-${SLURM_SUBMIT_DIR:-$(pwd)}}"
 cd "$PROJECT_DIR"
 
 # 1. Verify pretrained model checkpoints

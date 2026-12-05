@@ -52,14 +52,19 @@ logs/
 *.parquet
 *.arrow
 
-# Ignore actual data files if committed directly
-hindi/raw/*.txt
-hindi/cleaned/*.txt
-assamese/raw/*.txt
-assamese/cleaned/*.txt
+# Corpora (hosted on Hugging Face / cluster scratch, not in git)
+data/
+hindi/raw/
+hindi/cleaned/
+assamese/raw/
+assamese/cleaned/
 
-# OS artifacts
-# Scratch / Assignment Specs
+# OS / editor artifacts
+.DS_Store
+.vscode/
+.idea/
+
+# Course scratch files
 LMA_Individual_Project_v1.pdf
 PHASE3_ROADMAP.md
 pdf_text.txt

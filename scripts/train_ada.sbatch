@@ -19,7 +19,7 @@ echo "=========================================================="
 source ~/.bashrc
 conda activate lma 2>/dev/null || source activate lma 2>/dev/null || true
 
-PROJECT_DIR="$HOME/individual-project-Sparsh181/lma-"
+PROJECT_DIR="${PROJECT_DIR:-${SLURM_SUBMIT_DIR:-$(pwd)}}"
 DATA_DIR="$HOME/lma_data"
 SCRATCH_DIR="/ssd_scratch/${USER}/lma_scratch"
 
