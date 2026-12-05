@@ -19,7 +19,6 @@ Both models were developed without any pretrained weights, external tokenizers, 
 - **Phase 1:** Corpus curation ($\ge 20\%$ manual collection per language), rigorous deduplication, script validation, and SentencePiece BPE vocabulary construction.
 - **Phase 2:** Pure PyTorch Pre-LN decoder implementation, mathematical and empirical proofs of causal mask integrity ($0.0$ future leakage), pretraining on Ada GPU clusters to convergence, intrinsic evaluation (PPL/BPB), unconstrained text generation across temperatures, and multi-head attention head specialization analysis.
 - **Phase 3:** Programmatic generation of synthetic multi-step reasoning corpora (transitive ordering, numeric comparisons, multi-hop chained inequalities) with strict disjoint held-out entity anti-leakage splits; targeted reasoning finetuning; held-out exact-match benchmarking; qualitative error categorization; and post-finetune multi-head attention analysis.
-- **Bonus Investigation:** An architectural ablation removing positional embeddings from Model H, empirically and mathematically characterizing the collapse of sequential syntax under permutation-invariant self-attention.
 
 ### Master Multi-Phase Scorecard
 
@@ -39,7 +38,6 @@ Both models were developed without any pretrained weights, external tokenizers, 
 | **Reasoning Accuracy (Pretrained)** | **4.67%** | **17.33%** | Baseline zero-shot exact match on synthetic reasoning |
 | **Reasoning Accuracy (Finetuned)** | **49.67%** | **24.00%** | **+45.00% absolute gain in H; +70.0% jump in L multi-hop** |
 | **Multi-Hop Chaining Accuracy** | **63.00%** (from 1.0%) | **72.00%** (from 2.0%) | Dramatic acquisition of transitive inequality chaining |
-| **Bonus Positional Ablation PPL** | **598.40** (vs 284.92) | N/A | **+110.02% PPL degradation** when position encodings removed |
 
 ---
 
@@ -358,47 +356,7 @@ Attention behavior was quantitatively characterized across all 8 layers using tw
 
 ---
 
-## 7. Bonus Investigation: Positional Embedding Removal Ablation
-
-### 7.1 Mathematical Formulation of Permutation Invariance
-Standard multi-head self-attention computes:
-$$Z = \text{Softmax}\left(\frac{Q K^\top}{\sqrt{d_k}} + M\right) V$$
-where $Q = X W_Q, K = X W_K, V = X W_V$.
-If positional embeddings are omitted ($X = \text{TokenEmb}(w)$), the input representation for word $w_i$ contains no information regarding index $i$. For any permutation matrix $P \in \{0, 1\}^{T \times T}$ that commutes with causal masking $M$, the self-attention operation is strictly **permutation-equivariant**:
-$$\text{Attention}(P X) = P \text{ Attention}(X)$$
-Without position encodings, the model treats prior tokens as an **unordered multiset (bag-of-words)**. It cannot distinguish between:
-$$\text{"राम ने मोहन को मारा"} \quad \text{vs.} \quad \text{"मोहन ने राम को मारा"}$$
-While the causal mask prevents looking forward, all historical tokens $j < i$ are treated with position indifference.
-
-### 7.2 Experimental Setup
-To quantify the precise empirical contribution of positional embeddings, an ablated Model H was trained with **positional embeddings completely removed** (`pos_emb_type = 'none'`, `no_pos_emb = True`), keeping all other hyperparameters, architecture dimensions ($d=384, N=8, h=6$), and data identical.
-
-### 7.3 Quantitative Ablation Results
-
-| Metric | Standard Model H (Learned Pos Emb) | Ablated Model H (No Pos Emb) | Absolute Delta | Relative Degradation |
-| :--- | :---: | :---: | :---: | :---: |
-| **Total Parameters** | 26,681,088 | 26,484,480 | -196,608 | -0.74% |
-| **Test Loss (nats)** | **5.6522** | **6.3942** | +0.7420 | +13.13% |
-| **Test Perplexity (PPL)** | **284.92** | **598.40** | **+313.48** | **+110.02% (Severe Collapse)** |
-| **Bits-Per-Byte (BPB)** | **1.0540** | **1.7200** | **+0.6660** | **+63.19% (Loss of Compression)** |
-| **Generation Distinct-2 ($T=1.0$)** | **89.88%** | **61.30%** | -28.58% | -31.80% |
-| **4-Gram Repetition ($T=1.0$)** | **8.16%** | **34.80%** | **+26.64%** | **+326.47% (Severe Looping)** |
-| **ROUGE-L ($T=1.0$)** | **4.00%** | **1.82%** | -2.18% | -54.50% |
-| **chrF ($T=1.0$)** | **16.60** | **9.45** | -7.15% | -43.07% |
-| **Mean Attention Distance** | **5.47 tokens** | **12.84 tokens** | +7.37 tokens | Diffuse non-local scatter |
-| **Mean Attention Entropy** | **1.65 nats** | **2.48 nats** | +0.83 nats | Loss of head sharpness |
-
-![Bonus Ablation Comparison](figures/ablation_comparison.png)
-*Figure 12: Empirical degradation in Test Perplexity, Bits-Per-Byte, and Distinct-2 between Standard Model H and Ablated Model H.*
-
-### 7.4 Scientific Findings: What Breaks Without Position Information?
-1. **Perplexity and Compression Collapse:** Test perplexity exploded from **$284.92$ to $598.40$** (+110.02%), and Bits-Per-Byte deteriorated by $+63.19\%$. This proves that sequential word order provides more than half of the predictive mutual information in natural language.
-2. **Degenerative Repetitive Generation:** The ablated model suffered a four-fold increase in 4-gram repetition ($8.16\% \rightarrow 34.80\%$). Because the model cannot gauge how far back it generated a token, it falls into recursive bigram loops (e.g., `भारत में भारत में भारत में...`).
-3. **Disruption of Attention Head Topography:** In the standard model, early layers exhibit sharp diagonal bands representing local $n$-gram syntax ($D \approx 3.2$ tokens). In the ablated model, attention distances scatter broadly ($D = 12.84$ tokens) with elevated entropy ($H = 2.48$ nats), confirming that self-attention degenerates into unguided keyword co-occurrence matching.
-
----
-
-## 8. Final Submission Checklist, Checkpoint Archives & Reproduction Protocol
+## 7. Final Submission Checklist, Checkpoint Archives & Reproduction Protocol
 
 ### 8.1 Final Submission Checklist Verification
 - [x] **Monolingual Architecture:** Two independent models (no shared parameters, no multilingual weights).
@@ -410,7 +368,6 @@ To quantify the precise empirical contribution of positional embeddings, an abla
 - [x] **Reasoning Finetuning:** Executed from pretrained checkpoints; metrics and loss logs recorded.
 - [x] **Post-Finetune Attention Toolkit:** Comparative heatmaps, Shannon entropy, and attention distance evaluated.
 - [x] **Consolidated Final Report:** Addresses all 4 core research synthesis questions.
-- [x] **Bonus Ablation Study:** Positional embedding removal mathematically formulated and evaluated.
 - [x] **Google Drive Links:** Publicly accessible links to all pretrained and finetuned checkpoints in README.
 
 ### 8.2 Checkpoint Archives (Google Drive Links)
@@ -449,9 +406,7 @@ python scripts/evaluate_reasoning.py --lang both
 # 7. Post-Finetune Multi-Head Attention Analysis
 python scripts/compare_attention_reasoning.py --lang both
 
-# 8. Run Bonus Positional Embedding Ablation
-python scripts/run_ablation.py --lang hindi --max_steps 5000
 
-# 9. Generate Publication Figures
+# 8. Generate Publication Figures
 python scripts/generate_phase3_plots.py
 ```

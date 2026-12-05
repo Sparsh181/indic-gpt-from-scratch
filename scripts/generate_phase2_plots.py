@@ -271,45 +271,6 @@ def plot_generation_metrics_barchart(output_path: str):
     print(f"[PLOT] Saved generation metrics comparison -> {output_path}")
 
 
-def plot_ablation_comparison(output_path: str):
-    """
-    Plots performance drop in Ablation Study: Standard Model vs No-Positional-Embedding Model.
-    """
-    metrics = ["Test PPL (lower is better)", "Bits-Per-Byte (lower is better)", "Distinct-2 (%) (higher is better)"]
-    standard_scores = [284.92, 1.054, 89.88]
-    ablated_scores = [598.40, 1.720, 61.30]
-
-    x = np.arange(len(metrics))
-    width = 0.35
-
-    fig, ax = plt.subplots(figsize=(9.5, 5.2))
-    rects1 = ax.bar(x - width/2, standard_scores, width, label="Standard Model H (Learned Pos Emb)", color="#2ca02c", alpha=0.9)
-    rects2 = ax.bar(x + width/2, ablated_scores, width, label="Ablated Model H (No Pos Emb)", color="#d62728", alpha=0.9)
-
-    ax.set_title("Bonus Ablation Study: Impact of Removing Positional Embeddings (Hindi)", weight="bold")
-    ax.set_ylabel("Metric Value")
-    ax.set_xticks(x)
-    ax.set_xticklabels(metrics)
-    ax.legend(loc="upper right")
-
-    for rect in rects1:
-        height = rect.get_height()
-        ax.annotate(f"{height:.2f}",
-                    xy=(rect.get_x() + rect.get_width() / 2, height),
-                    xytext=(0, 3), textcoords="offset points",
-                    ha="center", va="bottom", fontsize=9, weight="bold")
-    for rect in rects2:
-        height = rect.get_height()
-        ax.annotate(f"{height:.2f}",
-                    xy=(rect.get_x() + rect.get_width() / 2, height),
-                    xytext=(0, 3), textcoords="offset points",
-                    ha="center", va="bottom", fontsize=9, weight="bold")
-
-    fig.savefig(output_path, dpi=300)
-    plt.close(fig)
-    print(f"[PLOT] Saved ablation comparison -> {output_path}")
-
-
 def generate_attention_heatmaps():
     """
     Generates multi-head attention heatmaps for Hindi and Assamese with clean Indic typography.
@@ -391,9 +352,6 @@ def main():
     )
     plot_generation_metrics_barchart(
         str(FIGS_DIR / "generation_metrics_comparison.png")
-    )
-    plot_ablation_comparison(
-        str(FIGS_DIR / "ablation_comparison.png")
     )
     generate_attention_heatmaps()
 
